@@ -1,0 +1,29 @@
+name: Test inquiry endpoints
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-inquiry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit email and class-system test inquiry
+        run: |
+          set -u
+          cat > payload.json <<'JSON'
+          {"source":"sxd25-郭佳唯","name":"TEST-01","email":"test@example.com","company":"","message":"TEST from sxd25-郭佳唯","site_url":"https://sophiainterlinked.github.io","page":"/pcbSO/contact.html","_honey":""}
+          JSON
+          echo "=== Class system ==="
+          code=$(curl -sS -o class-response.txt -w "%{http_code}" --max-time 60 -X POST "https://inquiry-proxy.cpu152650311.workers.dev/inquiry" -H "Content-Type: application/json" -H "Accept: application/json" -H "Origin: https://sophiainterlinked.github.io" -H "Referer: https://sophiainterlinked.github.io/pcbSO/contact.html" --data-binary @payload.json || true)
+          echo "HTTP $code"
+          cat class-response.txt || true
+          echo
+          echo "=== Email (FormSubmit) ==="
+          cat > email.json <<'JSON'
+          {"name":"TEST-01","email":"test@example.com","phone":"Not provided","company":"","message":"TEST from sxd25-郭佳唯","_replyto":"test@example.com","_subject":"New website inquiry — TEST-01","_template":"table","_captcha":"false","_honey":""}
+          JSON
+          code2=$(curl -sS -o email-response.txt -w "%{http_code}" --max-time 60 -X POST "https://formsubmit.co/ajax/2510763805@qq.com" -H "Content-Type: application/json" -H "Accept: application/json" -H "Origin: https://sophiainterlinked.github.io" -H "Referer: https://sophiainterlinked.github.io/pcbSO/contact.html" --data-binary @email.json || true)
+          echo "HTTP $code2"
+          cat email-response.txt || true
+          echo
+          test "$code" = "200"
