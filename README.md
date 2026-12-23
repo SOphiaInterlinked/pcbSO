@@ -18,12 +18,12 @@ There is no build step, framework, package install or runtime external request. 
 
 | Page | File | Role |
 |---|---|---|
-| Home | [`index.html`](index.html) | Fixed product-category rail; five photographic product spreads; three field notes; quote CTA |
+| Home | [`index.html`](index.html) | Full-width photographic flow; floating glass navigation; five product spreads; three field notes; quote CTA |
 | Products | [`products.html`](products.html) | Five product families, representative samples and the capability ledger |
 | About | [`about.html`](about.html) | Factory story, timeline, record, process-control list and quality proof |
 | Contact | [`contact.html`](contact.html) | Contact details, inquiry form and "Get a Quote" submit button |
 
-All four pages link to each other through the fixed header. The mobile menu carries the same four links plus the quote CTA.
+All four pages link to each other through the floating header. The mobile menu carries the same four links plus the quote CTA.
 
 ## Content spine — the three only-this-factory points
 
@@ -41,22 +41,25 @@ The site follows the user-approved card **A — SOLDER MASK EDITORIAL** (one of 
 - **Secondary:** factory steel blue `#486878`, sampled from cleanroom/equipment photographs.
 - **Accent:** ENIG gold `#C89B3C`; paper `#F2F0E8`; carbon `#121815`; certificate-seal red only for form errors.
 - **Type:** Archivo (expanded display), Inter (body), IBM Plex Mono (technical labels), all self-hosted.
-- **Homepage structure:** the left rail stays fixed while the right column scrolls through large on-site photographs. Each product family has a numbered editorial spread; the three field notes interrupt the sequence rather than sitting in a generic "advantages" row.
-- **Avoided:** hero carousel, icon-card grid, dark cyber gradient, stock imagery, rounded template cards.
-- Motion is limited to a restrained reveal and image hover; `prefers-reduced-motion` is respected.
+- **Homepage structure:** the page now runs full width. The navigation floats above the hero, and the content scrolls through large on-site photographs, numbered product spreads and three interleaved field notes.
+- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / About / Contact centred, and the Get a Quote CTA right. It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` for hover, active indicators and focus rings. The old left rail and its reserved space are gone.
+- **Brand refresh — PRECISION GREEN (2026-12-23):** The old orange-ring logo and its favicon are gone. The new identity is a custom single-line HX monogram, joined like a PCB trace, with one signal-green node at the crossing. It sits beside a heavy Archivo HUAXING wordmark and a signal-green PCBA suffix. Header and footer share the lockup; the favicon is a dark rounded tile carrying the same mark. Signal-green accents now continue into the cover stamp dot and the section-number rules.
+- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the four primary links, a solid signal-green CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked.
+- **Avoided in page content:** hero carousel, icon-card grid, stock imagery, rounded template cards. The dark glass treatment is limited to the navigation so the editorial content and photographs remain intact.
+- Motion is limited to a restrained reveal, image hover and indicator transitions; `prefers-reduced-motion` is respected.
 
 The design-system record is kept beside this deliverable at `../design-system/huaxing-pcba/MASTER.md`.
 
 ## Imagery and fonts
 
-All 30 photographs, the logo and the favicon come from the supplied archive in `../深信大-素材包-20261222`:
+All 30 photographs come from the supplied archive in `../深信大-素材包-20261222`:
 
 - `01-工业控制`, `02-通信与物联网`, `03-消费电子与音频`, `04-通用PCB工艺`: product photographs on the home and products pages.
-- `05-公司-工厂-认证`: team, visitor, reception, IQC, GKG line, logo and site mark.
+- `05-公司-工厂-认证`: team, visitor, reception, IQC and GKG line imagery. The archive's old orange logo is no longer used.
 - `06-更多产品实拍`: the tall bare-board macro (`新版网页_PCB_DSC06302.webp`).
 - `07-更多工厂实拍`: SMT floor, DIP line, placement, reflow, wave, AOI, X-ray and test photographs.
 
-They were resized and converted to WebP; no stock photography, AI-generated imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements.
+The photographs were resized and converted to WebP. The HX brand mark, wordmark lockup and favicon are original vector assets made for this refresh; no stock photography, AI-generated photographic imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements.
 
 Fonts are from Google Fonts and are covered by the SIL Open Font License; see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 
@@ -76,7 +79,8 @@ Contact details shown on the site: `sales@ems-pcba.com`, `+86 755 2314 6369`, Na
 - Skip link, visible focus rings, 44 px minimum interactive targets, semantic heading order, alt text on all images and labelled form controls.
 - `prefers-reduced-motion` support and print styles.
 - Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party network requests.
-- Checked with Edge/Playwright at 1440, 1024, 768, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Rail navigation, mobile menu, anchor positioning and form validation were exercised.
+- Checked with Edge/Playwright at 1440, 1024, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
+- The new HX lockup and favicon were rendered at favicon, mobile, header and footer sizes; the retired `logo-huaxing.png` file is no longer in the site or package.
 - Images and internal links were verified with a local link checker.
 
 ## Structure
@@ -87,12 +91,13 @@ site/
 ├─ products.html
 ├─ about.html
 ├─ contact.html
+├─ favicon.svg
 ├─ favicon.png
 ├─ README.md
 └─ assets/
    ├─ css/site.css
    ├─ js/site.js
    ├─ fonts/ (Archivo, Inter, IBM Plex Mono + OFL.txt)
-   └─ img/ (30 WebP photographs + logo)
+   └─ img/ (30 WebP photographs + hx-mark.svg)
 ```
 

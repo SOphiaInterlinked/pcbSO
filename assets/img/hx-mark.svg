@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <title>HUAXING PCBA</title>
+  <g stroke="#F3F4EC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 9v38M24 9v38M9 28h15"/>
+    <path d="M24 9l24 38M48 9 24 47"/>
+  </g>
+  <circle cx="36" cy="28" r="4.2" fill="#B6F34A"/>
+</svg>
