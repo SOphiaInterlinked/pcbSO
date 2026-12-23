@@ -241,7 +241,7 @@
     form.noValidate = true;
 
     var CLASS_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
-    var SITE_ID = "sxd25-郭佳唯";
+    var SOURCE = "郭佳唯";
 
     var summary = doc.getElementById("form-summary");
     var summaryList = doc.getElementById("form-summary-list");
@@ -485,7 +485,7 @@
           Accept: "application/json"
         },
         body: JSON.stringify({
-          source: SITE_ID,
+          source: SOURCE,
           name: name,
           email: email,
           company: company,
