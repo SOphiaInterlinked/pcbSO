@@ -291,6 +291,12 @@ address {
   transform: translateY(-2px);
 }
 
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
 .btn svg {
   width: 15px;
   height: 15px;
@@ -2910,6 +2916,21 @@ body:not(.page-home) .site-header__inner::before,
   padding: 14px 16px;
   border-left: 3px solid var(--green-800);
   background: var(--green-100);
+}
+
+.form-status--error:not(:empty) {
+  border-left-color: var(--red);
+  background: #f7e8e5;
+  color: var(--red);
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
 }
 
 /* ==========================================================================

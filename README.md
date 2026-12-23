@@ -12,7 +12,7 @@ python -m http.server 8000
 # http://localhost:8000/
 ```
 
-There is no build step, framework, package install or runtime external request. Upload the contents of this `site/` folder to any static host.
+There is no build step, framework or package install. Upload the contents of this `site/` folder to any static host. The only external request happens when a visitor submits the inquiry form (see "Inquiry form" below).
 
 ## Pages
 
@@ -69,16 +69,18 @@ Fonts are from Google Fonts and are covered by the SIL Open Font License; see [`
 
 - Client-side validation: required Name, Email and Message; Email format check; optional Phone with digits/country-code check; minimum message length.
 - Invalid submit shows an error summary with links to the fields, focuses the summary, preserves every entered value and marks fields with `aria-invalid`.
-- Valid submit composes a pre-filled email to `sales@ems-pcba.com` and opens the visitor's email app. The visitor attaches the Gerber/BOM there. The page shows a clear status message and does not clear the form.
-- This is a static build, so there is no server-side lead store. For a CRM/backend, replace the `mailto` handoff near the end of [`assets/js/site.js`](assets/js/site.js) with a `fetch()` submission to your endpoint; the validation and error handling can stay as they are.
+- Valid submit posts the inquiry to **FormSubmit** (`https://formsubmit.co/ajax/2510763805@qq.com`) with `fetch()`. The visitor stays on the page, sees a "Sending…" state, then a success or failure message. On success the form is cleared. The button is disabled while the request is in flight.
+- Without JavaScript the form falls back to a normal `POST` to `https://formsubmit.co/2510763805@qq.com` (FormSubmit's hosted confirmation page), with `_next` returning to the contact page.
+- FormSubmit is a free relay for static sites. **Before the first lead can be delivered, the owner must click the activation link that FormSubmit emails to `2510763805@qq.com` after the first submission.** Until then, inquiries are not delivered. Check the QQ spam/junk folder for that message. To change the recipient, update the `action`, `data-endpoint`, hidden `_next`, and the addresses around the form; to use another provider, change `data-endpoint` and the JSON payload in [`assets/js/site.js`](assets/js/site.js).
+- The form includes a hidden `_honey` honeypot field to reduce bot spam. FormSubmit's own CAPTCHA is disabled.
 
-Contact details shown on the site: `sales@ems-pcba.com`, `+86 755 2314 6369`, Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China.
+Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China.
 
 ## Accessibility and checks
 
 - Skip link, visible focus rings, 44 px minimum interactive targets, semantic heading order, alt text on all images and labelled form controls.
 - `prefers-reduced-motion` support and print styles.
-- Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party network requests.
+- Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party requests before the inquiry form is submitted.
 - Checked with Edge/Playwright at 1440, 1024, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
 - The new HX lockup and favicon were rendered at favicon, mobile, header and footer sizes; the retired `logo-huaxing.png` file is no longer in the site or package.
 - Images and internal links were verified with a local link checker.

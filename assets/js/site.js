@@ -297,6 +297,8 @@
       return field.el && field.error;
     });
 
+    var sending = false;
+
     function setFieldError(field, message) {
       if (message) {
         field.el.setAttribute("aria-invalid", "true");
@@ -393,28 +395,96 @@
       var phone = fields[2] ? fields[2].el.value.trim() : "";
       var message = fields[3] ? fields[3].el.value.trim() : "";
 
-      var subject = "Website quote request — " + name;
-      var body =
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Phone: " + (phone || "Not provided") + "\n\n" +
-        "Message:\n" + message + "\n";
+      var endpoint =
+        form.getAttribute("data-endpoint") ||
+        "https://formsubmit.co/ajax/2510763805@qq.com";
+      var submitButton = form.querySelector('button[type="submit"]');
+      var originalLabel = submitButton ? submitButton.innerHTML : "";
 
-      var mailto =
-        "mailto:sales@ems-pcba.com?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-
-      if (status) {
-        status.textContent =
-          "Your email app should now be open with the inquiry addressed to sales@ems-pcba.com. " +
-          "If nothing happens, email us directly at sales@ems-pcba.com.";
+      function setStatus(text, isError) {
+        if (!status) return;
+        status.textContent = text;
+        status.classList.toggle("form-status--error", Boolean(isError));
       }
 
-      window.setTimeout(function () {
-        window.location.href = mailto;
-      }, 80);
+      function restoreButton() {
+        if (!submitButton) return;
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.innerHTML = originalLabel;
+      }
+
+      if (sending) return;
+      sending = true;
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+        submitButton.textContent = "Sending…";
+      }
+      setStatus("Sending your inquiry…", false);
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          phone: phone || "Not provided",
+          message: message,
+          _replyto: email,
+          _subject: "New website inquiry — " + name,
+          _template: "table",
+          _captcha: "false",
+          _honey: ""
+        })
+      })
+        .then(function (response) {
+          return response.text().then(function (text) {
+            var data = {};
+            try {
+              data = JSON.parse(text);
+            } catch (error) {
+              data = {};
+            }
+            if (
+              !response.ok ||
+              data.success === false ||
+              data.success === "false"
+            ) {
+              throw new Error((data && data.message) || "Submission failed");
+            }
+            return data;
+          });
+        })
+        .then(function () {
+          setStatus(
+            "Thank you — your inquiry has been sent. We'll reply to " +
+              email +
+              " shortly.",
+            false
+          );
+          form.reset();
+          form.dataset.attempted = "false";
+          fields.forEach(function (field) {
+            setFieldError(field, "");
+          });
+          if (summary) summary.hidden = true;
+          if (summaryList) summaryList.textContent = "";
+        })
+        .catch(function () {
+          setStatus(
+            "We couldn't send your inquiry. Please email us directly at 2510763805@qq.com.",
+            true
+          );
+        })
+        .then(function () {
+          sending = false;
+          restoreButton();
+        });
     });
   }
 })();
