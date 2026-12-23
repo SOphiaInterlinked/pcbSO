@@ -240,6 +240,9 @@
   if (form) {
     form.noValidate = true;
 
+    var CLASS_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
+    var SITE_ID = "sxd25-郭佳唯";
+
     var summary = doc.getElementById("form-summary");
     var summaryList = doc.getElementById("form-summary-list");
     var status = doc.getElementById("form-status");
@@ -390,10 +393,18 @@
         return;
       }
 
-      var name = fields[0] ? fields[0].el.value.trim() : "";
-      var email = fields[1] ? fields[1].el.value.trim() : "";
-      var phone = fields[2] ? fields[2].el.value.trim() : "";
-      var message = fields[3] ? fields[3].el.value.trim() : "";
+      function fieldValue(id) {
+        var field = doc.getElementById(id);
+        return field ? field.value.trim() : "";
+      }
+
+      var name = fieldValue("name");
+      var email = fieldValue("email");
+      var phone = fieldValue("phone");
+      var company = fieldValue("company");
+      var message = fieldValue("message");
+      var honeypot = form.querySelector('input[name="_honey"]');
+      var honeyValue = honeypot ? honeypot.value : "";
 
       var endpoint =
         form.getAttribute("data-endpoint") ||
@@ -424,7 +435,8 @@
       }
       setStatus("Sending your inquiry…", false);
 
-      fetch(endpoint, {
+      /* 1. Email the inquiry to the site owner. */
+      var emailRequest = fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -434,12 +446,13 @@
           name: name,
           email: email,
           phone: phone || "Not provided",
+          company: company,
           message: message,
           _replyto: email,
           _subject: "New website inquiry — " + name,
           _template: "table",
           _captcha: "false",
-          _honey: ""
+          _honey: honeyValue
         })
       })
         .then(function (response) {
@@ -457,29 +470,60 @@
             ) {
               throw new Error((data && data.message) || "Submission failed");
             }
-            return data;
+            return true;
           });
-        })
-        .then(function () {
-          setStatus(
-            "Thank you — your inquiry has been sent. We'll reply to " +
-              email +
-              " shortly.",
-            false
-          );
-          form.reset();
-          form.dataset.attempted = "false";
-          fields.forEach(function (field) {
-            setFieldError(field, "");
-          });
-          if (summary) summary.hidden = true;
-          if (summaryList) summaryList.textContent = "";
         })
         .catch(function () {
-          setStatus(
-            "We couldn't send your inquiry. Please email us directly at 2510763805@qq.com.",
-            true
-          );
+          return false;
+        });
+
+      /* 2. Record the inquiry in the class system with this site's source id. */
+      var classRequest = fetch(CLASS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          source: SITE_ID,
+          name: name,
+          email: email,
+          company: company,
+          message: message,
+          site_url: location.origin,
+          page: location.pathname,
+          _honey: honeyValue
+        })
+      })
+        .then(function (response) {
+          return response.json();
+        });
+
+      Promise.all([emailRequest, classRequest])
+        .then(function (results) {
+          var classResult = results[1];
+          if (classResult && classResult.success) {
+            if (!results[0] && window.console) {
+              console.warn("Inquiry email could not be sent, but the class record succeeded.");
+            }
+            setStatus("Thank you — your inquiry has been received.", false);
+            form.reset();
+            form.dataset.attempted = "false";
+            fields.forEach(function (field) {
+              setFieldError(field, "");
+            });
+            if (summary) summary.hidden = true;
+            if (summaryList) summaryList.textContent = "";
+          } else {
+            setStatus(
+              (classResult && classResult.message) ||
+                "Please fill in name, email and message.",
+              true
+            );
+          }
+        })
+        .catch(function () {
+          setStatus("Network error — please try again.", true);
         })
         .then(function () {
           sending = false;

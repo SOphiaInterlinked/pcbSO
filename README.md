@@ -65,14 +65,19 @@ Fonts are from Google Fonts and are covered by the SIL Open Font License; see [`
 
 ## Inquiry form
 
-`contact.html` includes Name, Email, Phone and Message, with the main button labelled **Get a Quote**.
+`contact.html` includes Name, Email, Phone, Company and Message, with the main button labelled **Get a Quote**.
 
-- Client-side validation: required Name, Email and Message; Email format check; optional Phone with digits/country-code check; minimum message length.
+- Client-side validation: required Name, Email and Message; Email format check; optional Phone with digits/country-code check; optional Company; minimum message length.
 - Invalid submit shows an error summary with links to the fields, focuses the summary, preserves every entered value and marks fields with `aria-invalid`.
-- Valid submit posts the inquiry to **FormSubmit** (`https://formsubmit.co/ajax/2510763805@qq.com`) with `fetch()`. The visitor stays on the page, sees a "Sending…" state, then a success or failure message. On success the form is cleared. The button is disabled while the request is in flight.
-- Without JavaScript the form falls back to a normal `POST` to `https://formsubmit.co/2510763805@qq.com` (FormSubmit's hosted confirmation page), with `_next` returning to the contact page.
-- FormSubmit is a free relay for static sites. **Before the first lead can be delivered, the owner must click the activation link that FormSubmit emails to `2510763805@qq.com` after the first submission.** Until then, inquiries are not delivered. Check the QQ spam/junk folder for that message. To change the recipient, update the `action`, `data-endpoint`, hidden `_next`, and the addresses around the form; to use another provider, change `data-endpoint` and the JSON payload in [`assets/js/site.js`](assets/js/site.js).
+- Valid submit sends the inquiry to two destinations in parallel:
+  1. **QQ email** through FormSubmit (`https://formsubmit.co/ajax/2510763805@qq.com`).
+  2. **Class inquiry system** through `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: sxd25-郭佳唯`, `site_url`, `page` and the shared `_honey` value.
+- The visitor stays on the page, sees a "Sending…" state, then `Thank you — your inquiry has been received.` when the class system accepts the record. The form is cleared on success. The button is disabled while the requests are in flight.
+- FormSubmit email is fire-and-forget from the page's point of view: if the class record succeeds but FormSubmit fails, the visitor still sees the success message and the failure is logged to the console. If the class record fails, the page shows the returned message or `Please fill in name, email and message.` / `Network error — please try again.`
+- Without JavaScript the form falls back to a normal `POST` to `https://formsubmit.co/2510763805@qq.com` (email only, FormSubmit's hosted confirmation page), with `_next` returning to the contact page. The class-system submission requires JavaScript.
+- FormSubmit is a free relay for static sites. **Before the first lead can be delivered, the owner must click the activation link that FormSubmit emails to `2510763805@qq.com` after the first submission.** That activation has been completed for this site. To change the recipient, update the `action`, `data-endpoint`, hidden `_next`, and the addresses around the form; to change the class-system source, edit `SITE_ID` in [`assets/js/site.js`](assets/js/site.js).
 - The form includes a hidden `_honey` honeypot field to reduce bot spam. FormSubmit's own CAPTCHA is disabled.
+- The `mailto:` fallback has been removed. Contact email addresses are displayed as plain text; all inquiry delivery happens through the form.
 
 Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China.
 
