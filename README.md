@@ -1,6 +1,6 @@
 # HUAXING PCBA — English independent website
 
-A static, four-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
+A static, six-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
 
 ## Open it
 
@@ -21,9 +21,11 @@ There is no build step, framework or package install. Upload the contents of thi
 | Home | [`index.html`](index.html) | Full-width photographic flow; floating glass navigation; five product spreads; three field notes; quote CTA |
 | Products | [`products.html`](products.html) | Five product families, representative samples and the capability ledger |
 | About | [`about.html`](about.html) | Factory story, timeline, record, process-control list and quality proof |
+| How It Works | [`how-it-works.html`](how-it-works.html) | Six gates from file intake to shipment, with a six-gate signal map and output panels |
+| FAQ | [`faq.html`](faq.html) | Ten practical buyer answers on files, MOQ, DFM, capability, quality, lead time, shipping and visits |
 | Contact | [`contact.html`](contact.html) | Contact details, inquiry form and "Get a Quote" submit button |
 
-All four pages link to each other through the floating header. The mobile menu carries the same four links plus the quote CTA.
+All six pages link to each other through the floating header. The mobile menu carries the same six links plus the quote CTA.
 
 ## Content spine — the three only-this-factory points
 
@@ -37,14 +39,17 @@ The same three points reappear in the products ledger, factory record and qualit
 
 The site follows the user-approved card **A — SOLDER MASK EDITORIAL** (one of three photo-derived directions shown before any UI was written).
 
-- **Primary:** solder-mask green `#0B5C3D`, sampled from the green PCB series.
-- **Secondary:** factory steel blue `#486878`, sampled from cleanroom/equipment photographs.
-- **Accent:** ENIG gold `#C89B3C`; paper `#F2F0E8`; carbon `#121815`; certificate-seal red only for form errors.
+- **Primary:** bright solder-mask green `#0A6F4B`, sampled from the green PCB series and lifted by the 2026-12-25 BRIGHT SIGNAL pass.
+- **Secondary:** factory steel blue `#3F8DA4`, sampled from cleanroom/equipment photographs.
+- **Accent:** ENIG gold `#F2BD4E`; aqua signal `#35E8C6`; paper `#F7FAF5`; carbon `#0A1611`; certificate-seal red only for form errors.
 - **Type:** Archivo (expanded display), Inter (body), IBM Plex Mono (technical labels), all self-hosted.
 - **Homepage structure:** the page now runs full width. The navigation floats above the hero, and the content scrolls through large on-site photographs, numbered product spreads and three interleaved field notes.
-- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / About / Contact centred, and the Get a Quote CTA right. It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` for hover, active indicators and focus rings. The old left rail and its reserved space are gone.
+- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / About / How It Works / FAQ / Contact centred, and the Get a Quote CTA right. It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` with aqua `#35E8C6` for hover, gradient active indicators and focus rings. The old left rail and its reserved space are gone.
 - **Brand refresh — PRECISION GREEN (2026-12-23):** The old orange-ring logo and its favicon are gone. The new identity is a custom single-line HX monogram, joined like a PCB trace, with one signal-green node at the crossing. It sits beside a heavy Archivo HUAXING wordmark and a signal-green PCBA suffix. Header and footer share the lockup; the favicon is a dark rounded tile carrying the same mark. Signal-green accents now continue into the cover stamp dot and the section-number rules.
-- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the four primary links, a solid signal-green CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked.
+- **Bright Signal palette pass (2026-12-25):** keeps the Solder Mask Editorial structure and lifts the system to primary `#0A6F4B`, paper `#F7FAF5`, gold `#F2BD4E` and steel `#3F8DA4`; aqua `#35E8C6` joins signal green `#B6F34A` in the active-page indicator, hover fills, route map and deep-green glows. The type system and photography are unchanged.
+- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the six primary links, a signal-to-aqua CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked.
+- **FAQ page:** A paper page hero with the GKG/YS24 placement line, a three-topic jump index, ten native `<details>` accordion answers in three groups and a sticky green **Ask an engineer** panel. Answers lead with a bold conclusion, then the detail. The same Q&A is published as FAQPage JSON-LD. The side panel stacks below the questions under 1024px, and the hero plate is hidden under 960px so the answers stay close to the top.
+- **How It Works page:** A mint dot-grid hero with a deep-green six-gate transfer map, a second six-gate detail list with "You get" output panels, and a green route CTA. The map links jump to matching gate IDs and is hidden under 960px; the page adds no new photographs.
 - **Avoided in page content:** hero carousel, icon-card grid, stock imagery, rounded template cards. The dark glass treatment is limited to the navigation so the editorial content and photographs remain intact.
 - Motion is limited to a restrained reveal, image hover and indicator transitions; `prefers-reduced-motion` is respected.
 
@@ -52,10 +57,10 @@ The design-system record is kept beside this deliverable at `../design-system/hu
 
 ## Imagery and fonts
 
-All 30 photographs come from the supplied archive in `../深信大-素材包-20261222`:
+All 31 photographs come from the supplied archive in `../深信大-素材包-20261222`:
 
 - `01-工业控制`, `02-通信与物联网`, `03-消费电子与音频`, `04-通用PCB工艺`: product photographs on the home and products pages.
-- `05-公司-工厂-认证`: team, visitor, reception, IQC and GKG line imagery. The archive's old orange logo is no longer used.
+- `05-公司-工厂-认证`: team, visitor, reception, IQC and GKG/YS24 placement-line imagery. The archive's old orange logo is no longer used.
 - `06-更多产品实拍`: the tall bare-board macro (`新版网页_PCB_DSC06302.webp`).
 - `07-更多工厂实拍`: SMT floor, DIP line, placement, reflow, wave, AOI, X-ray and test photographs.
 
@@ -86,7 +91,8 @@ Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nan
 - Skip link, visible focus rings, 44 px minimum interactive targets, semantic heading order, alt text on all images and labelled form controls.
 - `prefers-reduced-motion` support and print styles.
 - Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party requests before the inquiry form is submitted.
-- Checked with Edge/Playwright at 1440, 1024, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
+- Checked with Edge/Playwright at 1440, 1024, 961, 960, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
+- The FAQ page was checked for 10 answers, exclusive accordion opening, Enter-key toggling, index anchor offsets, sticky aside at desktop, the hidden hero plate under 960px, the six-link mobile menu and valid FAQPage JSON-LD. How It Works was checked for six route links, six gate IDs, route-anchor offsets, the map hide under 960px and one active nav link on every page. All six pages were run through axe-core WCAG 2.1 A/AA at 1440px and 390px with zero violations; gradient backgrounds are not machine-verifiable, so the token pairs were contrast-tested separately.
 - The new HX lockup and favicon were rendered at favicon, mobile, header and footer sizes; the retired `logo-huaxing.png` file is no longer in the site or package.
 - Images and internal links were verified with a local link checker.
 
@@ -97,6 +103,8 @@ site/
 ├─ index.html
 ├─ products.html
 ├─ about.html
+├─ faq.html
+├─ how-it-works.html
 ├─ contact.html
 ├─ favicon.svg
 ├─ favicon.png
@@ -105,6 +113,6 @@ site/
    ├─ css/site.css
    ├─ js/site.js
    ├─ fonts/ (Archivo, Inter, IBM Plex Mono + OFL.txt)
-   └─ img/ (30 WebP photographs + hx-mark.svg)
+   └─ img/ (31 WebP photographs + hx-mark.svg)
 ```
 

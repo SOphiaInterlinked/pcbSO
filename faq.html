@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB &amp; PCBA FAQ | Files, MOQ, Quality &amp; Shipping | HUAXING PCBA</title>
+  <meta name="description" content="Straight answers from HUAXING PCBA on Gerber and BOM files, MOQ, DFM review, materials, quality testing, lead times and DDP shipping.">
+  <meta name="theme-color" content="#0A6F4B">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/factory-gkg-ys24.webp">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you need from me to quote a board?","acceptedAnswer":{"@type":"Answer","text":"Send the Gerber set, the quantity and your board specs; for turnkey assembly, add the BOM and centroid/pick-and-place file if you have one. Board specs are layer count, material, copper weight, finish and any controlled-impedance requirement. Any test or coating instructions go in the same package. If you only have a PDF drawing or a plain description, send that—we'll tell you what's missing before anyone prices it. An engineer reviews the build and replies within one business day."}},{"@type":"Question","name":"What's your MOQ?","acceptedAnswer":{"@type":"Answer","text":"There isn't a single MOQ. Bare-board samples typically start at 10 pieces; low-volume turnkey assembly usually starts at 100 units. Below that, stencil, programming and test setup still have to be paid, so the cost per unit rises quickly. Production volumes reach 10,000+ units. Send the quantity and BOM with the files and we'll confirm the exact minimum and any setup charge in the quote."}},{"@type":"Question","name":"How fast will I get a quote and DFM feedback?","acceptedAnswer":{"@type":"Answer","text":"Within one business day on most builds. The DFM review is free. An engineer checks copper weight, layer count, placement, test coverage and obvious risks before quoting, and the reply includes those points, the price, a lead-time plan and the inspection plan. Heavy-copper, RF and custom-test jobs can take longer; if so, we say that instead of holding the quote."}},{"@type":"Question","name":"What's the heaviest copper and highest layer count you can build?","acceptedAnswer":{"@type":"Answer","text":"Up to 20 oz copper and 32 layers. The same floor runs HDI down to 2.5 mil line/space with 4 mil laser microvias, controlled impedance at ±5%, Rogers/FR-4 hybrid stackups and fine-pitch routing down to 3/3 mil. For high-temperature or high-power designs we quote high-Tg, polyimide and metal-core builds. If only the power layers need heavy copper, a selective heavy-copper hybrid can cut cost by roughly 40% versus all-layer heavy copper. If your design sits outside those limits, we tell you before you spend time on a quote."}},{"@type":"Question","name":"Can you source components and do box build?","acceptedAnswer":{"@type":"Answer","text":"Yes—turnkey assembly runs through BOM sourcing to box build under one roof. We purchase and kit your BOM across 5,000+ supplier relationships, manage obsolescence, then run SMT, DIP, conformal coating or potting, cable assembly and box build. Component availability is checked during the build review, so missing or long-lead parts surface before production starts."}},{"@type":"Question","name":"What quality checks happen before shipment?","acceptedAnswer":{"@type":"Answer","text":"Every board gets at least three independent checks: 100% 3D AOI after reflow, electrical test and final visual inspection. On top of that, 3D SPI checks every paste print, and X-ray sampling covers at least five boards per batch on BGA and QFN joints. Higher-risk builds add flying probe, ICT or custom functional test. Every shipment carries test reports, material declarations and a digital photo archive; serial numbers provide traceability."}},{"@type":"Question","name":"Do you build for automotive and medical products?","acceptedAnswer":{"@type":"Answer","text":"Yes—with the quality systems and paperwork those programs require. Automotive builds run under IATF 16949 with PPAP and IMDS; medical builds use ISO 13485-qualified processes and serialized traceability. The factory also carries UL 796 E354321 and ISO 9001:2015 / ISO 14001:2015 certification, works to IPC Class 2/3, and is audited by SGS annually. ITAR-controlled data is handled under ITAR-compliant procedures; flag it before files are shared."}},{"@type":"Question","name":"How long will production take?","acceptedAnswer":{"@type":"Answer","text":"Lead time is quoted per build, not pulled from a generic table. Straightforward prototypes or first articles can run in about five working days once files are released and DFM points are closed. Heavy copper, special laminates, custom test and volume scheduling add time. The quote includes a lead-time plan, so you can check the date before you commit."}},{"@type":"Question","name":"Do you ship internationally?","acceptedAnswer":{"@type":"Answer","text":"Yes—we ship from Shenzhen to 60+ countries and can quote DDP door-to-door where it fits. Give us the destination and deadline, and the quote will include the freight option and cost. Samples can go by express and volume by air or sea; the paperwork includes the commercial invoice, packing list, test reports and material declarations. Tell us if you want to use your own forwarder."}},{"@type":"Question","name":"Can we audit or visit the factory?","acceptedAnswer":{"@type":"Answer","text":"Yes—audits and customer visits happen on the production floor in Shenzhen. Tell us the dates and what you want to review—lines, IQC, test, material control, traceability—and we'll plan the walk with the people who run those steps. If you can't travel, tell us which records you need and we'll confirm what we can share."}}]}</script>
+</head>
+<body class="page-faq">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="HUAXING PCBA — home">
+        <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+        <span class="brand__name">HUAXING</span>
+        <span class="brand__suffix" aria-hidden="true">PCBA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="main-nav__link" href="index.html">Home</a>
+        <a class="main-nav__link" href="products.html">Products</a>
+        <a class="main-nav__link" href="about.html">About</a>
+        <a class="main-nav__link" href="how-it-works.html">How It Works</a>
+        <a class="main-nav__link" href="faq.html" aria-current="page">FAQ</a>
+        <a class="main-nav__link" href="contact.html">Contact</a>
+        <span class="main-nav__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta" href="contact.html">
+          Get a Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <details class="mobile-nav">
+          <summary class="mobile-nav__toggle">
+            <span class="sr-only">Menu</span>
+            <span class="mobile-nav__icon" aria-hidden="true"></span>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Mobile primary">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="faq.html" aria-current="page">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a class="mobile-nav__cta" href="contact.html">
+              Get a Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="mobile-nav__meta">2510763805@qq.com<br>+86&nbsp;755&nbsp;2314&nbsp;6369</p>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="page-hero page-hero--faq" aria-labelledby="faq-title">
+      <div class="shell page-hero__grid">
+        <div data-reveal>
+          <p class="eyebrow">FAQ / Buyer questions</p>
+          <h1 id="faq-title">Questions,<br><em>answered straight.</em></h1>
+          <p class="lede">We get the same questions from buyers: files, minimums, materials, testing, lead times and shipping. Here is how we answer them.</p>
+
+          <nav class="faq-index" aria-label="Jump to a FAQ topic">
+            <a class="faq-index__link" href="#files-quotes"><span>01</span><strong>Files, quotes &amp; minimums</strong></a>
+            <a class="faq-index__link" href="#capability-quality"><span>02</span><strong>Capability, quality &amp; compliance</strong></a>
+            <a class="faq-index__link" href="#timing-delivery"><span>03</span><strong>Timing, delivery &amp; visits</strong></a>
+          </nav>
+        </div>
+
+        <div class="page-hero__media" data-reveal data-reveal-delay="1">
+          <figure class="plate">
+            <div class="plate__frame">
+              <img src="assets/img/factory-gkg-ys24.webp" width="801" height="565" alt="Two technicians working at a GKG solder-paste printer and a Yamaha YS24 placement line at the HUAXING PCBA factory in Shenzhen" fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="plate__caption"><span>Archive</span> Placement line / Shenzhen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-label="Frequently asked questions">
+      <div class="shell faq__grid">
+        <div class="faq__main">
+          <section class="faq-group" id="files-quotes" aria-labelledby="faq-files-quotes-title" data-reveal>
+            <div class="faq-group__head">
+              <span class="faq-group__num" aria-hidden="true">01</span>
+              <h2 id="faq-files-quotes-title">Files, quotes &amp; minimums</h2>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item" name="faq" open>
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">01</span>
+                  <span class="faq-item__question">What do you need from me to quote a board?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Send the Gerber set, the quantity and your board specs; for turnkey assembly, add the BOM and centroid/pick-and-place file if you have one.</strong> Board specs are layer count, material, copper weight, finish and any controlled-impedance requirement. Any test or coating instructions go in the same package. If you only have a PDF drawing or a plain description, send that—we'll tell you what's missing before anyone prices it. An engineer reviews the build and replies within one business day.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">02</span>
+                  <span class="faq-item__question">What's your MOQ?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>There isn't a single MOQ. Bare-board samples typically start at 10 pieces; low-volume turnkey assembly usually starts at 100 units.</strong> Below that, stencil, programming and test setup still have to be paid, so the cost per unit rises quickly. Production volumes reach 10,000+ units.</p>
+                  <p>Send the quantity and BOM with the files and we'll confirm the exact minimum and any setup charge in the quote.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">03</span>
+                  <span class="faq-item__question">How fast will I get a quote and DFM feedback?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Within one business day on most builds.</strong> The DFM review is free. An engineer checks copper weight, layer count, placement, test coverage and obvious risks before quoting, and the reply includes those points, the price, a lead-time plan and the inspection plan.</p>
+                  <p>Heavy-copper, RF and custom-test jobs can take longer; if so, we say that instead of holding the quote.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="faq-group" id="capability-quality" aria-labelledby="faq-capability-quality-title" data-reveal>
+            <div class="faq-group__head">
+              <span class="faq-group__num" aria-hidden="true">02</span>
+              <h2 id="faq-capability-quality-title">Capability, quality &amp; compliance</h2>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">04</span>
+                  <span class="faq-item__question">What's the heaviest copper and highest layer count you can build?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Up to 20 oz copper and 32 layers.</strong> The same floor runs HDI down to 2.5 mil line/space with 4 mil laser microvias, controlled impedance at ±5%, Rogers/FR-4 hybrid stackups and fine-pitch routing down to 3/3 mil.</p>
+                  <p>For high-temperature or high-power designs we quote high-Tg, polyimide and metal-core builds. If only the power layers need heavy copper, a selective heavy-copper hybrid can cut cost by roughly 40% versus all-layer heavy copper.</p>
+                  <p>If your design sits outside those limits, we tell you before you spend time on a quote.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">05</span>
+                  <span class="faq-item__question">Can you source components and do box build?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Yes—turnkey assembly runs through BOM sourcing to box build under one roof.</strong> We purchase and kit your BOM across 5,000+ supplier relationships, manage obsolescence, then run SMT, DIP, conformal coating or potting, cable assembly and box build.</p>
+                  <p>Component availability is checked during the build review, so missing or long-lead parts surface before production starts.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">06</span>
+                  <span class="faq-item__question">What quality checks happen before shipment?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Every board gets at least three independent checks: 100% 3D AOI after reflow, electrical test and final visual inspection.</strong> On top of that, 3D SPI checks every paste print, and X-ray sampling covers at least five boards per batch on BGA and QFN joints. Higher-risk builds add flying probe, ICT or custom functional test.</p>
+                  <p>Every shipment carries test reports, material declarations and a digital photo archive; serial numbers provide traceability.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">07</span>
+                  <span class="faq-item__question">Do you build for automotive and medical products?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Yes—with the quality systems and paperwork those programs require.</strong> Automotive builds run under IATF 16949 with PPAP and IMDS; medical builds use ISO 13485-qualified processes and serialized traceability.</p>
+                  <p>The factory also carries UL 796 E354321 and ISO 9001:2015 / ISO 14001:2015 certification, works to IPC Class 2/3, and is audited by SGS annually. ITAR-controlled data is handled under ITAR-compliant procedures; flag it before files are shared.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="faq-group" id="timing-delivery" aria-labelledby="faq-timing-delivery-title" data-reveal>
+            <div class="faq-group__head">
+              <span class="faq-group__num" aria-hidden="true">03</span>
+              <h2 id="faq-timing-delivery-title">Timing, delivery &amp; visits</h2>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">08</span>
+                  <span class="faq-item__question">How long will production take?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Lead time is quoted per build, not pulled from a generic table.</strong> Straightforward prototypes or first articles can run in about five working days once files are released and DFM points are closed. Heavy copper, special laminates, custom test and volume scheduling add time.</p>
+                  <p>The quote includes a lead-time plan, so you can check the date before you commit.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">09</span>
+                  <span class="faq-item__question">Do you ship internationally?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Yes—we ship from Shenzhen to 60+ countries and can quote DDP door-to-door where it fits.</strong> Give us the destination and deadline, and the quote will include the freight option and cost.</p>
+                  <p>Samples can go by express and volume by air or sea; the paperwork includes the commercial invoice, packing list, test reports and material declarations. Tell us if you want to use your own forwarder.</p>
+                </div>
+              </details>
+              <details class="faq-item" name="faq">
+                <summary>
+                  <span class="faq-item__num" aria-hidden="true">10</span>
+                  <span class="faq-item__question">Can we audit or visit the factory?</span>
+                  <span class="faq-item__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq-item__answer">
+                  <p><strong>Yes—audits and customer visits happen on the production floor in Shenzhen.</strong> Tell us the dates and what you want to review—lines, IQC, test, material control, traceability—and we'll plan the walk with the people who run those steps.</p>
+                  <p>If you can't travel, tell us which records you need and we'll confirm what we can share.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+
+        <aside class="faq__aside" aria-labelledby="faq-aside-title" data-reveal>
+          <p class="eyebrow">Not in the list</p>
+          <h2 id="faq-aside-title">Ask an <em>engineer.</em></h2>
+          <p>Send the Gerber, BOM or a photo of the board. An engineer reads the build and replies within one business day with what we see, what's missing and what it will take.</p>
+          <a class="btn btn--gold" href="contact.html">
+            Get a Quote
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <dl class="faq-aside__contact">
+            <dt>Email</dt>
+            <dd>2510763805@qq.com</dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+8675523146369">+86&nbsp;755&nbsp;2314&nbsp;6369</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer__lead">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="index.html" aria-label="HUAXING PCBA — home">
+            <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+            <span class="brand__name">HUAXING</span>
+            <span class="brand__suffix" aria-hidden="true">PCBA</span>
+          </a>
+          <p class="footer__statement">Heavy-copper boards, turnkey assembly, and the paperwork to prove it.</p>
+        </div>
+
+        <div class="footer__col">
+          <h2>Explore</h2>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="products.html">Products &amp; capabilities</a>
+            <a href="about.html">Inside the factory</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Get a quote</a>
+            <a href="products.html#capabilities">Capability list</a>
+          </nav>
+        </div>
+
+        <div class="footer__col footer__contact">
+          <h2>Talk to the factory</h2>
+          <p><span>2510763805@qq.com</span><br><a href="tel:+8675523146369">+86&nbsp;755&nbsp;2314&nbsp;6369</a></p>
+          <p>Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China</p>
+          <p class="footer__cert">IATF 16949 · ISO 13485-qualified · UL 796 E354321 · ISO 9001:2015</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Huaxing PCBA Limited. PCB fabrication, SMT, DIP and box build from Shenzhen, China.</p>
+        <a class="footer__top-link" href="#site-header">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
