@@ -95,7 +95,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 760 && mobileNav.open) {
+      if (window.innerWidth > 900 && mobileNav.open) {
         mobileNav.open = false;
       }
     });
@@ -449,7 +449,7 @@
           company: company,
           message: message,
           _replyto: email,
-          _subject: "New website inquiry — " + name,
+          _subject: (form.getAttribute("data-subject") || "New website inquiry") + " — " + name,
           _template: "table",
           _captcha: "false",
           _honey: honeyValue
@@ -528,6 +528,367 @@
         .then(function () {
           sending = false;
           restoreButton();
+        });
+    });
+  }
+
+  /* ---------- Structured PCB quote form ---------- */
+  var quoteForm = doc.getElementById("quote-form");
+
+  if (quoteForm) {
+    quoteForm.noValidate = true;
+
+    var QUOTE_ENDPOINT = "https://formsubmit.co/ajax/2510763805@qq.com";
+    var QUOTE_CLASS_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
+    var QUOTE_SOURCE = "郭佳唯";
+    var quoteSenderName = "Quote request (website)";
+    var quoteSummary = doc.getElementById("quote-form-summary");
+    var quoteSummaryList = doc.getElementById("quote-form-summary-list");
+    var quoteStatus = doc.getElementById("quote-form-status");
+
+    function quoteFieldValue(id) {
+      var field = doc.getElementById(id);
+      return field ? field.value.trim() : "";
+    }
+
+    function quoteSelectedText(id) {
+      var field = doc.getElementById(id);
+      if (!field || field.selectedIndex < 0) return "";
+      return field.options[field.selectedIndex].text;
+    }
+
+    var quoteFields = [
+      {
+        el: doc.getElementById("quote-quantity"),
+        error: doc.getElementById("quote-quantity-error"),
+        validate: function (value) {
+          if (!value) return "Enter the quantity.";
+          var quantity = Number(value);
+          if (!Number.isFinite(quantity) || quantity < 1 || Math.floor(quantity) !== quantity) {
+            return "Enter a whole number of 1 or more.";
+          }
+          return "";
+        }
+      },
+      {
+        el: doc.getElementById("quote-layers"),
+        error: doc.getElementById("quote-layers-error"),
+        validate: function (value) {
+          return value ? "" : "Choose the number of layers.";
+        }
+      },
+      {
+        el: doc.getElementById("quote-length"),
+        error: doc.getElementById("quote-length-error"),
+        validate: function (value) {
+          if (!value) return "Enter the board length in mm.";
+          var length = Number(value);
+          if (!Number.isFinite(length) || length <= 0) return "Enter a positive length in mm.";
+          return "";
+        }
+      },
+      {
+        el: doc.getElementById("quote-width"),
+        error: doc.getElementById("quote-width-error"),
+        validate: function (value) {
+          if (!value) return "Enter the board width in mm.";
+          var width = Number(value);
+          if (!Number.isFinite(width) || width <= 0) return "Enter a positive width in mm.";
+          return "";
+        }
+      },
+      {
+        el: doc.getElementById("quote-thickness"),
+        error: doc.getElementById("quote-thickness-error"),
+        validate: function (value) {
+          return value ? "" : "Choose the board thickness.";
+        }
+      },
+      {
+        el: doc.getElementById("quote-finish"),
+        error: doc.getElementById("quote-finish-error"),
+        validate: function (value) {
+          return value ? "" : "Choose a surface finish.";
+        }
+      },
+      {
+        el: doc.getElementById("quote-lead-time"),
+        error: doc.getElementById("quote-lead-time-error"),
+        validate: function (value) {
+          return value ? "" : "Choose a lead time.";
+        }
+      },
+      {
+        el: doc.getElementById("quote-gerber"),
+        error: doc.getElementById("quote-gerber-error"),
+        validate: function (value) {
+          return value ? "" : "Tell us whether you have Gerber files.";
+        }
+      },
+      {
+        el: doc.getElementById("quote-email"),
+        error: doc.getElementById("quote-email-error"),
+        validate: function (value) {
+          var email = value.trim();
+          if (!email) return "Enter your email address.";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email)) {
+            return "Enter a valid email address, like name@company.com.";
+          }
+          return "";
+        }
+      }
+    ].filter(function (field) {
+      return field.el && field.error;
+    });
+
+    var quoteSending = false;
+
+    function quoteSetError(field, message) {
+      if (message) {
+        field.el.setAttribute("aria-invalid", "true");
+        field.error.textContent = message;
+      } else {
+        field.el.removeAttribute("aria-invalid");
+        field.error.textContent = "";
+      }
+    }
+
+    function collectQuoteErrors() {
+      var errors = [];
+      quoteFields.forEach(function (field) {
+        var message = field.validate(field.el.value);
+        quoteSetError(field, message);
+        if (message) errors.push({ field: field, message: message });
+      });
+      return errors;
+    }
+
+    function renderQuoteSummary(errors, focusSummary) {
+      if (!errors.length) {
+        quoteSummary.hidden = true;
+        quoteSummaryList.textContent = "";
+        return;
+      }
+
+      quoteSummaryList.textContent = "";
+      errors.forEach(function (item) {
+        var li = doc.createElement("li");
+        var link = doc.createElement("a");
+        link.href = "#" + item.field.el.id;
+        link.textContent = item.message;
+        link.dataset.fieldId = item.field.el.id;
+        li.appendChild(link);
+        quoteSummaryList.appendChild(li);
+      });
+
+      quoteSummary.hidden = false;
+
+      if (focusSummary) {
+        quoteSummary.focus();
+      }
+    }
+
+    function refreshQuoteAfterEdit() {
+      var errors = collectQuoteErrors();
+      renderQuoteSummary(errors, false);
+    }
+
+    quoteFields.forEach(function (field) {
+      field.el.addEventListener("blur", function () {
+        if (quoteForm.dataset.attempted === "true") {
+          refreshQuoteAfterEdit();
+        } else if (field.el.value.trim() !== "") {
+          quoteSetError(field, field.validate(field.el.value));
+        }
+      });
+
+      field.el.addEventListener("input", function () {
+        if (quoteForm.dataset.attempted === "true") {
+          refreshQuoteAfterEdit();
+        } else if (field.el.getAttribute("aria-invalid") === "true") {
+          quoteSetError(field, field.validate(field.el.value));
+        }
+      });
+
+      field.el.addEventListener("change", function () {
+        if (quoteForm.dataset.attempted === "true") {
+          refreshQuoteAfterEdit();
+        } else if (field.el.getAttribute("aria-invalid") === "true") {
+          quoteSetError(field, field.validate(field.el.value));
+        }
+      });
+    });
+
+    quoteSummaryList.addEventListener("click", function (event) {
+      var link = event.target.closest("a[data-field-id]");
+      if (!link) return;
+      event.preventDefault();
+      var target = doc.getElementById(link.dataset.fieldId);
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
+      }
+    });
+
+    quoteForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      quoteForm.dataset.attempted = "true";
+
+      var errors = collectQuoteErrors();
+      renderQuoteSummary(errors, true);
+
+      if (errors.length) {
+        if (quoteStatus) quoteStatus.textContent = "";
+        return;
+      }
+
+      var quantity = quoteFieldValue("quote-quantity");
+      var layers = quoteFieldValue("quote-layers");
+      var length = quoteFieldValue("quote-length");
+      var width = quoteFieldValue("quote-width");
+      var thickness = quoteFieldValue("quote-thickness");
+      var finish = quoteFieldValue("quote-finish");
+      var leadTime = quoteFieldValue("quote-lead-time");
+      var gerber = quoteFieldValue("quote-gerber");
+      var email = quoteFieldValue("quote-email");
+      var honeyValue = quoteForm.querySelector('input[name="_honey"]');
+      honeyValue = honeyValue ? honeyValue.value : "";
+      var message = [
+        "Quote request from the HUAXING PCBA website.",
+        "Quantity: " + quantity,
+        "Layers: " + quoteSelectedText("quote-layers"),
+        "Board size: " + length + " x " + width + " mm",
+        "Board thickness: " + quoteSelectedText("quote-thickness"),
+        "Surface finish: " + quoteSelectedText("quote-finish"),
+        "Lead time: " + quoteSelectedText("quote-lead-time"),
+        "Gerber files: " + quoteSelectedText("quote-gerber"),
+        "Email: " + email
+      ].join("\n");
+      var endpoint = quoteForm.getAttribute("data-endpoint") || QUOTE_ENDPOINT;
+      var submitButton = quoteForm.querySelector('button[type="submit"]');
+      var originalLabel = submitButton ? submitButton.innerHTML : "";
+
+      function setQuoteStatus(text, isError) {
+        if (!quoteStatus) return;
+        quoteStatus.textContent = text;
+        quoteStatus.classList.toggle("form-status--error", Boolean(isError));
+      }
+
+      function restoreQuoteButton() {
+        if (!submitButton) return;
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.innerHTML = originalLabel;
+      }
+
+      if (quoteSending) return;
+      quoteSending = true;
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+        submitButton.textContent = "Sending…";
+      }
+      setQuoteStatus("Sending your quote request…", false);
+
+      var emailRequest = fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: quoteSenderName,
+          email: email,
+          phone: "Not provided",
+          company: "",
+          message: message,
+          quantity: quantity,
+          layers: layers,
+          board_size_mm: length + " x " + width,
+          board_thickness_mm: thickness,
+          surface_finish: finish,
+          lead_time: leadTime,
+          gerber_files: gerber,
+          _replyto: email,
+          _subject: (quoteForm.getAttribute("data-subject") || "New quote request") + " — " + email,
+          _template: "table",
+          _captcha: "false",
+          _honey: honeyValue
+        })
+      })
+        .then(function (response) {
+          return response.text().then(function (text) {
+            var data = {};
+            try {
+              data = JSON.parse(text);
+            } catch (error) {
+              data = {};
+            }
+            if (
+              !response.ok ||
+              data.success === false ||
+              data.success === "false"
+            ) {
+              throw new Error((data && data.message) || "Submission failed");
+            }
+            return true;
+          });
+        })
+        .catch(function () {
+          return false;
+        });
+
+      var classRequest = fetch(QUOTE_CLASS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          source: QUOTE_SOURCE,
+          name: quoteSenderName,
+          email: email,
+          company: "",
+          message: message,
+          site_url: location.origin,
+          page: location.pathname,
+          _honey: honeyValue
+        })
+      }).then(function (response) {
+        return response.json();
+      });
+
+      Promise.all([emailRequest, classRequest])
+        .then(function (results) {
+          var classResult = results[1];
+          if (classResult && classResult.success) {
+            if (!results[0] && window.console) {
+              console.warn("Quote email could not be sent, but the class record succeeded.");
+            }
+            setQuoteStatus("Thank you — your quote request has been received. If you have files, email them to 2510763805@qq.com.", false);
+            quoteForm.reset();
+            quoteForm.dataset.attempted = "false";
+            quoteFields.forEach(function (field) {
+              quoteSetError(field, "");
+            });
+            if (quoteSummary) quoteSummary.hidden = true;
+            if (quoteSummaryList) quoteSummaryList.textContent = "";
+            if (quoteStatus) quoteStatus.focus();
+          } else {
+            setQuoteStatus(
+              (classResult && classResult.message) ||
+                "Please complete the required board specs and email.",
+              true
+            );
+          }
+        })
+        .catch(function () {
+          setQuoteStatus("Network error — please try again.", true);
+        })
+        .then(function () {
+          quoteSending = false;
+          restoreQuoteButton();
         });
     });
   }

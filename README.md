@@ -1,6 +1,6 @@
 # HUAXING PCBA — English independent website
 
-A static, six-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
+A static, eight-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
 
 ## Open it
 
@@ -12,7 +12,7 @@ python -m http.server 8000
 # http://localhost:8000/
 ```
 
-There is no build step, framework or package install. Upload the contents of this `site/` folder to any static host. The only external request happens when a visitor submits the inquiry form (see "Inquiry form" below).
+There is no build step, framework or package install. Upload the contents of this `site/` folder to any static host. The only external requests happen when a visitor submits one of the forms (see "Forms" below).
 
 ## Pages
 
@@ -22,10 +22,12 @@ There is no build step, framework or package install. Upload the contents of thi
 | Products | [`products.html`](products.html) | Five product families, representative samples and the capability ledger |
 | About | [`about.html`](about.html) | Factory story, timeline, record, process-control list and quality proof |
 | How It Works | [`how-it-works.html`](how-it-works.html) | Six gates from file intake to shipment, with a six-gate signal map and output panels |
+| Shipping & Delivery | [`shipping.html`](shipping.html) | Packaging, lead time, EXW / FOB freight terms and tracking; quotation-governed details |
 | FAQ | [`faq.html`](faq.html) | Ten practical buyer answers on files, MOQ, DFM, capability, quality, lead time, shipping and visits |
 | Contact | [`contact.html`](contact.html) | Contact details, inquiry form and "Get a Quote" submit button |
+| Quote | [`quote.html`](quote.html) | Dedicated **Get a Quote** page: board-spec RFQ form, review steps and RFQ checklist |
 
-All six pages link to each other through the floating header. The mobile menu carries the same six links plus the quote CTA.
+All eight pages share the floating header. The seven primary links (Home, Products, About, How It Works, Shipping, FAQ, Contact) are mirrored in the mobile menu; the Get a Quote CTA opens `quote.html` and is also in the mobile menu. The Quote page is marked by the filled header CTA rather than a primary-nav underline.
 
 ## Content spine — the three only-this-factory points
 
@@ -44,12 +46,14 @@ The site follows the user-approved card **A — SOLDER MASK EDITORIAL** (one of 
 - **Accent:** ENIG gold `#F2BD4E`; aqua signal `#35E8C6`; paper `#F7FAF5`; carbon `#0A1611`; certificate-seal red only for form errors.
 - **Type:** Archivo (expanded display), Inter (body), IBM Plex Mono (technical labels), all self-hosted.
 - **Homepage structure:** the page now runs full width. The navigation floats above the hero, and the content scrolls through large on-site photographs, numbered product spreads and three interleaved field notes.
-- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / About / How It Works / FAQ / Contact centred, and the Get a Quote CTA right. It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` with aqua `#35E8C6` for hover, gradient active indicators and focus rings. The old left rail and its reserved space are gone.
+- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / About / How It Works / Shipping / FAQ / Contact centred, and the Get a Quote CTA right (opens `quote.html`). It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` with aqua `#35E8C6` for hover, gradient active indicators and focus rings. The header switches to the hamburger menu at 900px and below; the Quote page marks the CTA itself as current. The old left rail and its reserved space are gone.
 - **Brand refresh — PRECISION GREEN (2026-12-23):** The old orange-ring logo and its favicon are gone. The new identity is a custom single-line HX monogram, joined like a PCB trace, with one signal-green node at the crossing. It sits beside a heavy Archivo HUAXING wordmark and a signal-green PCBA suffix. Header and footer share the lockup; the favicon is a dark rounded tile carrying the same mark. Signal-green accents now continue into the cover stamp dot and the section-number rules.
 - **Bright Signal palette pass (2026-12-25):** keeps the Solder Mask Editorial structure and lifts the system to primary `#0A6F4B`, paper `#F7FAF5`, gold `#F2BD4E` and steel `#3F8DA4`; aqua `#35E8C6` joins signal green `#B6F34A` in the active-page indicator, hover fills, route map and deep-green glows. The type system and photography are unchanged.
-- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the six primary links, a signal-to-aqua CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked.
+- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the seven primary links, a signal-to-aqua CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked. The header uses this menu at 900px and below.
 - **FAQ page:** A paper page hero with the GKG/YS24 placement line, a three-topic jump index, ten native `<details>` accordion answers in three groups and a sticky green **Ask an engineer** panel. Answers lead with a bold conclusion, then the detail. The same Q&A is published as FAQPage JSON-LD. The side panel stacks below the questions under 1024px, and the hero plate is hidden under 960px so the answers stay close to the top.
 - **How It Works page:** A mint dot-grid hero with a deep-green six-gate transfer map, a second six-gate detail list with "You get" output panels, and a green route CTA. The map links jump to matching gate IDs and is hidden under 960px; the page adds no new photographs.
+- **Shipping & Delivery page:** A mint dot-grid hero with a white dispatch-label summary, then four cards covering Packaging, Lead time, Freight & trade terms (EXW / FOB / DDP where it fits) and Tracking. "Subject to quotation" notes guard details that vary by order. The label hides below 960px and the four cards remain.
+- **Quote page:** A paper photo hero with the H1 "Get a Quote" using the archive test-bench photograph, followed by a structured board-spec form with an RFQ checklist aside, then a green post-submit band ("What happens next."). The form asks for quantity, layers, length, width, board thickness, surface finish, lead time, Gerber status and email. The hero photograph is hidden below 960px. The header CTA and mobile CTA carry the current state for this page.
 - **Avoided in page content:** hero carousel, icon-card grid, stock imagery, rounded template cards. The dark glass treatment is limited to the navigation so the editorial content and photographs remain intact.
 - Motion is limited to a restrained reveal, image hover and indicator transitions; `prefers-reduced-motion` is respected.
 
@@ -64,25 +68,33 @@ All 31 photographs come from the supplied archive in `../深信大-素材包-202
 - `06-更多产品实拍`: the tall bare-board macro (`新版网页_PCB_DSC06302.webp`).
 - `07-更多工厂实拍`: SMT floor, DIP line, placement, reflow, wave, AOI, X-ray and test photographs.
 
-The photographs were resized and converted to WebP. The HX brand mark, wordmark lockup and favicon are original vector assets made for this refresh; no stock photography, AI-generated photographic imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements.
+The photographs were resized and converted to WebP. The HX brand mark, wordmark lockup and favicon are original vector assets made for this refresh; no stock photography, AI-generated photographic imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements. The Shipping & Delivery page is typographic; the Quote page reuses the existing test-bench photograph. No new images were added for either page.
 
 Fonts are from Google Fonts and are covered by the SIL Open Font License; see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 
-## Inquiry form
+## Forms
 
-`contact.html` includes Name, Email, Phone, Company and Message, with the main button labelled **Get a Quote**.
+The site has two forms, both with the main button labelled **Get a Quote**.
 
-- Client-side validation: required Name, Email and Message; Email format check; optional Phone with digits/country-code check; optional Company; minimum message length.
-- Invalid submit shows an error summary with links to the fields, focuses the summary, preserves every entered value and marks fields with `aria-invalid`.
-- Valid submit sends the inquiry to two destinations in parallel:
+- `contact.html`: Name, Email, Phone, Company and Message.
+- `quote.html`: a structured PCB RFQ — Quantity, Layers, Length (mm), Width (mm), Board thickness, Surface finish, Lead time, Gerber files and Email. The Quote form uses `data-subject="New quote request"`; the Contact form keeps the default inquiry subject.
+
+### Validation and delivery
+
+- Contact validation: required Name, Email and Message; Email format check; optional Phone with digits/country-code check; optional Company; minimum message length.
+- Quote validation: required Quantity (whole number), Layers, Length and Width (positive mm), Board thickness, Surface finish, Lead time, Gerber files and Email. The broader selects include "Not sure" so the buyer can still start the quote.
+- Invalid submit on either form shows an error summary with links to the fields, focuses the summary, preserves every entered value and marks fields with `aria-invalid`.
+- Valid submit sends the request to two destinations in parallel:
   1. **QQ email** through FormSubmit (`https://formsubmit.co/ajax/2510763805@qq.com`).
   2. **Class inquiry system** through `https://inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: 郭佳唯`, `site_url`, `page` and the shared `_honey` value.
-- The visitor stays on the page, sees a "Sending…" state, then `Thank you — your inquiry has been received.` when the class system accepts the record. The form is cleared on success. The button is disabled while the requests are in flight.
-- FormSubmit email is fire-and-forget from the page's point of view: if the class record succeeds but FormSubmit fails, the visitor still sees the success message and the failure is logged to the console. If the class record fails, the page shows the returned message or `Please fill in name, email and message.` / `Network error — please try again.`
-- Without JavaScript the form falls back to a normal `POST` to `https://formsubmit.co/2510763805@qq.com` (email only, FormSubmit's hosted confirmation page), with `_next` returning to the contact page. The class-system submission requires JavaScript.
-- FormSubmit is a free relay for static sites. **Before the first lead can be delivered, the owner must click the activation link that FormSubmit emails to `2510763805@qq.com` after the first submission.** That activation has been completed for this site. To change the recipient, update the `action`, `data-endpoint`, hidden `_next`, and the addresses around the form; to change the class-system source, edit `SOURCE` in [`assets/js/site.js`](assets/js/site.js).
-- The form includes a hidden `_honey` honeypot field to reduce bot spam. FormSubmit's own CAPTCHA is disabled.
-- The `mailto:` fallback has been removed. Contact email addresses are displayed as plain text; all inquiry delivery happens through the form.
+- The Quote form does not ask for a name; it uses the email as the reply address and sends the readable spec summary as the message with the sender name "Quote request (website)". The Contact form sends its own Name, Email, Phone, Company and Message.
+- The visitor stays on the page, sees a "Sending…" state, then `Thank you — your inquiry has been received.` for Contact or `Thank you — your quote request has been received. If you have files, email them to 2510763805@qq.com.` for Quote when the class system accepts the record. The form is cleared on success. The button is disabled while the requests are in flight.
+- FormSubmit email is fire-and-forget from the page's point of view: if the class record succeeds but FormSubmit fails, the visitor still sees the success message and the failure is logged to the console. If the class record fails, the page shows the returned message or the form's fallback validation message / `Network error — please try again.`
+- Neither form accepts file uploads. The Quote page marks Gerber status in the form and asks the buyer to email Gerber files (and a BOM for turnkey assembly) after submitting.
+- Without JavaScript each form falls back to a normal `POST` to `https://formsubmit.co/2510763805@qq.com` (email only, FormSubmit's hosted confirmation page), with `_next` returning to its own page. The class-system submission requires JavaScript.
+- FormSubmit is a free relay for static sites. **Before the first lead can be delivered, the owner must click the activation link that FormSubmit emails to `2510763805@qq.com` after the first submission.** That activation has been completed for this site. To change the recipient, update the `action`, `data-endpoint`, hidden `_next`, and the addresses around the forms; to change the class-system source, edit `SOURCE` in [`assets/js/site.js`](assets/js/site.js).
+- Each form includes a hidden `_honey` honeypot field to reduce bot spam. FormSubmit's own CAPTCHA is disabled.
+- The `mailto:` fallback has been removed. Contact email addresses are displayed as plain text; all inquiry delivery happens through the forms.
 
 Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China.
 
@@ -91,8 +103,8 @@ Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nan
 - Skip link, visible focus rings, 44 px minimum interactive targets, semantic heading order, alt text on all images and labelled form controls.
 - `prefers-reduced-motion` support and print styles.
 - Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party requests before the inquiry form is submitted.
-- Checked with Edge/Playwright at 1440, 1024, 961, 960, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
-- The FAQ page was checked for 10 answers, exclusive accordion opening, Enter-key toggling, index anchor offsets, sticky aside at desktop, the hidden hero plate under 960px, the six-link mobile menu and valid FAQPage JSON-LD. How It Works was checked for six route links, six gate IDs, route-anchor offsets, the map hide under 960px and one active nav link on every page. All six pages were run through axe-core WCAG 2.1 A/AA at 1440px and 390px with zero violations; gradient backgrounds are not machine-verifiable, so the token pairs were contrast-tested separately.
+- Checked with Edge/Playwright at 1440, 1024, 961, 960, 901, 900, 768, 761, 760, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
+- The FAQ page was checked for 10 answers, exclusive accordion opening, Enter-key toggling, index anchor offsets, sticky aside at desktop, the hidden hero plate under 960px, the seven-link mobile menu and valid FAQPage JSON-LD. How It Works was checked for six route links, six gate IDs, route-anchor offsets, the map hide under 960px and one active nav link on every primary-nav page. The Shipping & Delivery page was checked for its four cards, quotation-governed notes, label hide below 960px and EXW / FOB copy. The Quote page was checked for its Get a Quote heading, three steps, seven-link navigation, CTA current state, all nine form controls and both error-summary and successful form submissions with endpoints stubbed. The navigation switch was exercised at 901/900px. All eight pages were run through axe-core WCAG 2.1 A/AA at 1440px and 390px with zero violations; gradient backgrounds are not machine-verifiable, so the token pairs were contrast-tested separately.
 - The new HX lockup and favicon were rendered at favicon, mobile, header and footer sizes; the retired `logo-huaxing.png` file is no longer in the site or package.
 - Images and internal links were verified with a local link checker.
 
@@ -103,8 +115,10 @@ site/
 ├─ index.html
 ├─ products.html
 ├─ about.html
-├─ faq.html
 ├─ how-it-works.html
+├─ shipping.html
+├─ faq.html
+├─ quote.html
 ├─ contact.html
 ├─ favicon.svg
 ├─ favicon.png
