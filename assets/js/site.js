@@ -95,7 +95,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 900 && mobileNav.open) {
+      if (window.innerWidth > 1100 && mobileNav.open) {
         mobileNav.open = false;
       }
     });
@@ -891,5 +891,57 @@
           restoreQuoteButton();
         });
     });
+  }
+  /* ---------- Industries filter ---------- */
+  var industryFilters = doc.querySelector("[data-industry-filters]");
+
+  if (industryFilters) {
+    var industryFilterButtons = Array.prototype.slice.call(
+      industryFilters.querySelectorAll(".industry-filter")
+    );
+    var industryCards = Array.prototype.slice.call(
+      doc.querySelectorAll("#industry-grid .industry-card")
+    );
+    var industryFilterStatus = doc.getElementById("industry-filter-status");
+
+    var applyIndustryFilter = function (filter) {
+      var activeFilter = filter || "all";
+      var activeButton = null;
+
+      industryFilterButtons.forEach(function (button) {
+        var isActive = button.getAttribute("data-filter") === activeFilter;
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+        if (isActive) activeButton = button;
+      });
+
+      var shown = 0;
+
+      industryCards.forEach(function (card) {
+        var tags = " " + (card.getAttribute("data-industry-tags") || "") + " ";
+        var matches = activeFilter === "all" || tags.indexOf(" " + activeFilter + " ") !== -1;
+        card.hidden = !matches;
+        if (matches) shown += 1;
+      });
+
+      if (industryFilterStatus) {
+        if (activeFilter === "all") {
+          industryFilterStatus.textContent = "Showing all " + shown + " industries.";
+        } else {
+          var label = activeButton ? activeButton.textContent.trim() : activeFilter;
+          industryFilterStatus.textContent =
+            "Showing " + shown + " of " + industryCards.length + " industries for " + label + ".";
+        }
+      }
+    };
+
+    industryFilters.hidden = false;
+
+    industryFilterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyIndustryFilter(button.getAttribute("data-filter"));
+      });
+    });
+
+    applyIndustryFilter("all");
   }
 })();
