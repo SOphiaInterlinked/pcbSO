@@ -1,6 +1,6 @@
 # HUAXING PCBA — English independent website
 
-A static, fifteen-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
+A static, nineteen-page English website for HUAXING PCBA, built from the supplied HUAXING factory and product photo archive.
 
 ## Open it
 
@@ -31,10 +31,14 @@ There is no build step, framework or package install. Upload the contents of thi
 | How It Works | [`how-it-works.html`](how-it-works.html) | Six gates from file intake to shipment, with a six-gate signal map and output panels |
 | Shipping & Delivery | [`shipping.html`](shipping.html) | Packaging, lead time, EXW / FOB freight terms and tracking; quotation-governed details |
 | FAQ | [`faq.html`](faq.html) | Ten practical buyer answers on files, MOQ, DFM, capability, quality, lead time, shipping and visits |
+| Design Guides | [`design-guides.html`](design-guides.html) | One long-form guide: 4-layer selection, stackup diagram and prototype checks |
+| Blog | [`blog.html`](blog.html) | Two dated notes with summaries, links to full articles and a Send inquiry CTA |
+| HASL, ENIG or OSP? | [`blog-surface-finish.html`](blog-surface-finish.html) | Blog article: surface finish selection with four sections and a Send inquiry CTA |
+| PCB Quote Files | [`blog-quote-files.html`](blog-quote-files.html) | Blog article: what to send and skip for a quote, with four sections and a Send inquiry CTA |
 | Contact | [`contact.html`](contact.html) | Contact details, inquiry form and "Get a Quote" submit button |
 | Quote | [`quote.html`](quote.html) | Dedicated **Get a Quote** page: board-spec RFQ form, review steps and RFQ checklist |
 
-All fifteen pages share the floating header. The eight primary links (Home, Products, Industries, About, How It Works, Shipping, FAQ, Contact) are mirrored in the mobile menu; the Get a Quote CTA opens `quote.html` and is also in the mobile menu. The header switches to the full-screen menu at 1100px and below; from 1101–1360px the eight links use their compact spacing. The Quote page is marked by the filled header CTA rather than a primary-nav underline. Industry pages mark Industries in the primary nav.
+All nineteen pages share the floating header. The eight top-level items — Home, Products, Industries, About, How It Works, Shipping, Resources and Contact — are mirrored in the mobile menu; Resources opens Design Guides, Blog and FAQ. The Get a Quote CTA opens `quote.html` and is also in the mobile menu. The header switches to the full-screen menu at 1100px and below; from 1101–1360px the eight items use their compact spacing. The Quote page is marked by the filled header CTA rather than a primary-nav underline. Industry pages mark Industries in the primary nav; FAQ, Design Guides and Blog pages mark Resources and their active child.
 
 ## Content spine — the three only-this-factory points
 
@@ -53,16 +57,19 @@ The site follows the user-approved card **A — SOLDER MASK EDITORIAL** (one of 
 - **Accent:** ENIG gold `#F2BD4E`; aqua signal `#35E8C6`; paper `#F7FAF5`; carbon `#0A1611`; certificate-seal red only for form errors.
 - **Type:** Archivo (expanded display), Inter (body), IBM Plex Mono (technical labels), all self-hosted.
 - **Homepage structure:** the page now runs full width. The navigation floats above the hero, and the content scrolls through large on-site photographs, numbered product spreads and three interleaved field notes.
-- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / Industries / About / How It Works / Shipping / FAQ / Contact centred, and the Get a Quote CTA right (opens `quote.html`). It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` with aqua `#35E8C6` for hover, gradient active indicators and focus rings. The header uses a compact eight-link arrangement from 1101–1360px and switches to the hamburger menu at 1100px and below; the Quote page marks the CTA itself as current. The old left rail and its reserved space are gone.
+- **Navigation:** a floating horizontal top bar with the new HX monogram + HUAXING PCBA lockup left, Home / Products / Industries / About / How It Works / Shipping / Resources / Contact centred, and the Get a Quote CTA right (opens `quote.html`). Resources is a native `<details>` dropdown for Design Guides, Blog and FAQ. It is transparent over the homepage hero, turns into dark translucent glass with a thin border and backdrop blur after scrolling, and uses signal green `#B6F34A` with aqua `#35E8C6` for hover, gradient active indicators and focus rings. The header uses a compact eight-item arrangement from 1101–1360px and switches to the hamburger menu at 1100px and below; the Quote page marks the CTA itself as current. The old left rail and its reserved space are gone.
 - **Brand refresh — PRECISION GREEN (2026-12-23):** The old orange-ring logo and its favicon are gone. The new identity is a custom single-line HX monogram, joined like a PCB trace, with one signal-green node at the crossing. It sits beside a heavy Archivo HUAXING wordmark and a signal-green PCBA suffix. Header and footer share the lockup; the favicon is a dark rounded tile carrying the same mark. Signal-green accents now continue into the cover stamp dot and the section-number rules.
 - **Bright Signal palette pass (2026-12-25):** keeps the Solder Mask Editorial structure and lifts the system to primary `#0A6F4B`, paper `#F7FAF5`, gold `#F2BD4E` and steel `#3F8DA4`; aqua `#35E8C6` joins signal green `#B6F34A` in the active-page indicator, hover fills, route map and deep-green glows. The type system and photography are unchanged.
-- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with the eight primary links, a signal-to-aqua CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked. The header uses this menu at 1100px and below.
+- **Mobile navigation:** HX/wordmark lockup plus a circular hamburger; opening it reveals a full-screen dark menu with eight top-level items (including a nested Resources group for Design Guides, Blog and FAQ), a signal-to-aqua CTA and factory contact details. Main and footer content is made inert while open, focus is trapped, Escape closes it, and the body scroll is locked. The header uses this menu at 1100px and below.
 - **FAQ page:** A paper page hero with the GKG/YS24 placement line, a three-topic jump index, ten native `<details>` accordion answers in three groups and a sticky green **Ask an engineer** panel. Answers lead with a bold conclusion, then the detail. The same Q&A is published as FAQPage JSON-LD. The side panel stacks below the questions under 1024px, and the hero plate is hidden under 960px so the answers stay close to the top.
 - **How It Works page:** A mint dot-grid hero with a deep-green six-gate transfer map, a second six-gate detail list with "You get" output panels, and a green route CTA. The map links jump to matching gate IDs and is hidden under 960px; the page adds no new photographs.
 - **Shipping & Delivery page:** A mint dot-grid hero with a white dispatch-label summary, then four cards covering Packaging, Lead time, Freight & trade terms (EXW / FOB / DDP where it fits) and Tracking. "Subject to quotation" notes guard details that vary by order. The label hides below 960px and the four cards remain.
 - **Quote page:** A paper photo hero with the H1 "Get a Quote" using the archive test-bench photograph, followed by a structured board-spec form with an RFQ checklist aside, then a green post-submit band ("What happens next."). The form asks for quantity, layers, length, width, board thickness, surface finish, lead time, Gerber status and email. The hero photograph is hidden below 960px. The header CTA and mobile CTA carry the current state for this page.
 - **Industries hub:** a deep-green hero with the H1 "Industries We Serve", a giant outline "06", and six image-led cards. The cards are filterable by High reliability, Heavy copper, RF & high speed, Volume assembly and Long lifecycle, with an All industries reset and a live result line. Every card is a stretched link to its sector page; the filter is a button group, so the page also works without JavaScript (filters hidden, all six cards visible). A deep-green closing CTA sends other applications to the Quote page.
 - **Industry pages:** six pages, each with a page hero, a three-link jump index, a "What boards this industry uses" section with four board types, a dark "What they care about" section with four buyer priorities, a "What we can do" section with three capability groups and four proof points, and a bottom Get a Quote band. The Industries nav item is active throughout. The pages reuse archive imagery and do not add photographs.
+- **Resources navigation:** a native `<details>` dropdown under Resources (Design Guides / Blog / FAQ). It opens on click, closes on Escape or outside click, carries an active child state, and repeats as a nested group in the mobile menu. No JavaScript is needed to open it; the existing script only adds close/focus behavior.
+- **Design Guides page:** a paper guide hero with the H1 "Design Guides" and a bare-board plate, then one long-form article: five numbered sections, a CSS signal/ground/power/signal stackup figure, a sticky contents rail on desktop and a Send inquiry closing CTA. The contents rail is hidden below 1023px so the article starts immediately.
+- **Blog page:** a mint dot-grid masthead with the H1 "Blog" and a count/latest line, then two post rows with date, category, title, summary and a full-row read link. A closing Send inquiry CTA cross-links Design Guides. Each post has its own page with four sections, related reading, date/category metadata and a Send inquiry CTA. Blog, BlogPosting and TechArticle JSON-LD are included.
 - **Avoided in page content:** hero carousel, icon-card grid, stock imagery, rounded template cards. The dark glass treatment is limited to the navigation so the editorial content and photographs remain intact.
 - Motion is limited to a restrained reveal, image hover and indicator transitions; `prefers-reduced-motion` is respected.
 
@@ -77,13 +84,13 @@ All 31 photographs come from the supplied archive in `../深信大-素材包-202
 - `06-更多产品实拍`: the tall bare-board macro (`新版网页_PCB_DSC06302.webp`).
 - `07-更多工厂实拍`: SMT floor, DIP line, placement, reflow, wave, AOI, X-ray and test photographs.
 
-The photographs were resized and converted to WebP. The HX brand mark, wordmark lockup and favicon are original vector assets made for this refresh; no stock photography, AI-generated photographic imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements. The Shipping & Delivery page is typographic; the Quote page reuses the existing test-bench photograph. The Industries hub and six sector pages reuse existing archive photographs: `industrial-interra.webp`, `telecom-gsm.webp`, `consumer-khadas.webp`, `factory-board-hand.webp`, `factory-aoi.webp` and `bare-pcb-gold.webp`. No new images were added for these pages either.
+The photographs were resized and converted to WebP. The HX brand mark, wordmark lockup and favicon are original vector assets made for this refresh; no stock photography, AI-generated photographic imagery or rendered product images were added. Captions preserve the sample names visible in the archive (INTERRA, IoTA, Khadas, StarHub, AudioScape, etc.) as representative builds, not customer endorsements. The Shipping & Delivery page is typographic; the Quote page reuses the existing test-bench photograph. The Industries hub and six sector pages reuse existing archive photographs: `industrial-interra.webp`, `telecom-gsm.webp`, `consumer-khadas.webp`, `factory-board-hand.webp`, `factory-aoi.webp` and `bare-pcb-gold.webp`. The Design Guides and Blog pages reuse `bare-pcb-stack.webp`, `bare-pcb-gold.webp` and `factory-board-hand.webp`. No new images were added for any of these pages.
 
 Fonts are from Google Fonts and are covered by the SIL Open Font License; see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 
 ## Forms
 
-The site has two forms, both with the main button labelled **Get a Quote**. Industry-page CTAs link to the same Quote page rather than creating another form.
+The site has two forms, both with the main button labelled **Get a Quote**. Industry-page CTAs link to the Quote page; the Design Guides and Blog CTAs link to the Contact inquiry form.
 
 - `contact.html`: Name, Email, Phone, Company and Message.
 - `quote.html`: a structured PCB RFQ — Quantity, Layers, Length (mm), Width (mm), Board thickness, Surface finish, Lead time, Gerber files and Email. The Quote form uses `data-subject="New quote request"`; the Contact form keeps the default inquiry subject.
@@ -107,13 +114,20 @@ The site has two forms, both with the main button labelled **Get a Quote**. Indu
 
 Contact details shown on the site: `2510763805@qq.com`, `+86 755 2314 6369`, Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China.
 
+## SEO and structured data
+
+- The FAQ page publishes FAQPage JSON-LD matching its 10 visible answers.
+- Design Guides publishes TechArticle JSON-LD; the Blog index publishes Blog JSON-LD; the two posts publish BlogPosting JSON-LD with headline, description, date, image, author/publisher and URL.
+- Dates, headings and summaries are visible in the page as well as in structured data. Each editorial page has one H1, descriptive meta description and internal links back to Design Guides, Blog, FAQ, Quote or Contact.
+- The structured-data URLs use the current GitHub Pages origin `https://sophiainterlinked.github.io/pcbSO/`. If the site moves to a custom domain, update those URLs (and the FormSubmit `_next` return paths) before launch.
+
 ## Accessibility and checks
 
 - Skip link, visible focus rings, 44 px minimum interactive targets, semantic heading order, alt text on all images and labelled form controls.
 - `prefers-reduced-motion` support and print styles.
 - Self-hosted fonts, eager hero preload, lazy loading below the fold, explicit image dimensions and no third-party requests before the inquiry form is submitted.
-- Checked with Edge/Playwright at 1440, 1361, 1360, 1101, 1100, 1024, 960, 900, 768, 390 and 320 px: no horizontal overflow, no broken images, no console errors. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
-- The FAQ page was checked for 10 answers, exclusive accordion opening, Enter-key toggling, index anchor offsets, sticky aside at desktop, the hidden hero plate under 960px, the eight-link mobile menu and valid FAQPage JSON-LD. How It Works was checked for six route links, six gate IDs, route-anchor offsets, the map hide under 960px and one active nav link on every primary-nav page. Shipping & Delivery was checked for its four cards, quotation-governed notes, label hide below 960px and EXW / FOB copy. The Quote page was checked for its Get a Quote heading, three steps, CTA current state, all nine form controls and both error-summary and successful form submissions with endpoints stubbed. The Industries hub was checked for six cards, card links, the five priority filters and All reset, live result counts, card-click navigation, the no-JS fallback and its mobile menu. All six industry pages were checked for their H1, three sections, three jump links, four board types, four buyer concerns, three capability blocks, four proof points, bottom Get a Quote CTA and active Industries state. The navigation switch was exercised at 1101/1100px; the new industry pages were also spot-checked at 961, 901, 761 and 760px. All fifteen pages were run through axe-core WCAG 2.1 A/AA at 1440px and 390px with zero violations; gradient backgrounds are not machine-verifiable, so the token pairs were contrast-tested separately.
+- Checked with Edge/Playwright at 1440, 1361, 1360, 1101, 1100, 1024, 960, 900, 768, 390 and 320 px: no horizontal overflow, no broken images, no console errors. The editorial pages were also spot-checked at 961, 901, 761 and 760px. Transparent/scrolled header states, hover indicator, active-page indicator, keyboard focus, smooth anchor offsets, mobile menu focus trap and form validation were exercised.
+- The FAQ page was checked for 10 answers, exclusive accordion opening, Enter-key toggling, index anchor offsets, sticky aside at desktop, the hidden hero plate under 960px, the nested Resources group and valid FAQPage JSON-LD. How It Works was checked for six route links, six gate IDs, route-anchor offsets, the map hide under 960px and one active nav state on every primary-nav page. Shipping & Delivery was checked for its four cards, quotation-governed notes, label hide below 960px and EXW / FOB copy. The Quote page was checked for its Get a Quote heading, three steps, CTA current state, all nine form controls and both error-summary and successful form submissions with endpoints stubbed. The Industries hub was checked for six cards, card links, the five priority filters and All reset, live result counts, card-click navigation, the no-JS fallback and its mobile menu. All six industry pages were checked for their H1, three sections, three jump links, four board types, four buyer concerns, three capability blocks, four proof points, bottom Get a Quote CTA and active Industries state. The Resources menu was checked for click/keyboard opening, Escape and outside-click closing, current child state and the nested mobile group. Design Guides was checked for its H1, five article sections, stackup figure, contents jumps, desktop-only contents rail and Send inquiry CTA. Blog was checked for two dated rows with article links; both posts were checked for four sections, related reading, a Send inquiry CTA and BlogPosting JSON-LD. The navigation switch was exercised at 1101/1100px. All nineteen pages were run through axe-core WCAG 2.1 A/AA at 1440px and 390px with zero violations; gradient backgrounds are not machine-verifiable, so the token pairs were contrast-tested separately.
 - The new HX lockup and favicon were rendered at favicon, mobile, header and footer sizes; the retired `logo-huaxing.png` file is no longer in the site or package.
 - Images and internal links were verified with a local link checker.
 
@@ -134,6 +148,10 @@ site/
 ├─ how-it-works.html
 ├─ shipping.html
 ├─ faq.html
+├─ design-guides.html
+├─ blog.html
+├─ blog-surface-finish.html
+├─ blog-quote-files.html
 ├─ quote.html
 ├─ contact.html
 ├─ favicon.svg

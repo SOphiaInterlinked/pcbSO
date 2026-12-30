@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Guides | 4-Layer PCB &amp; Prototype Checks | HUAXING PCBA</title>
+  <meta name="description" content="A practical guide to choosing a 4-layer PCB stackup and checking a prototype before release: layer count, reference planes, test points, DFM and files to send.">
+  <meta name="theme-color" content="#0A6F4B">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/bare-pcb-stack.webp">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to choose a 4-layer board—and get the prototype right.","description":"A practical guide to choosing a 4-layer PCB stackup and checking a prototype before release: layer count, reference planes, test points, DFM and files to send.","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"en","author":{"@type":"Organization","name":"HUAXING PCBA"},"publisher":{"@type":"Organization","name":"HUAXING PCBA","logo":{"@type":"ImageObject","url":"https://sophiainterlinked.github.io/pcbSO/assets/img/hx-mark.svg"}},"image":"https://sophiainterlinked.github.io/pcbSO/assets/img/bare-pcb-stack.webp","url":"https://sophiainterlinked.github.io/pcbSO/design-guides.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://sophiainterlinked.github.io/pcbSO/design-guides.html"}}</script>
+</head>
+<body class="page-guides">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="HUAXING PCBA — home">
+        <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+        <span class="brand__name">HUAXING</span>
+        <span class="brand__suffix" aria-hidden="true">PCBA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="main-nav__link" href="index.html">Home</a>
+        <a class="main-nav__link" href="products.html">Products</a>
+        <a class="main-nav__link" href="industries.html">Industries</a>
+        <a class="main-nav__link" href="about.html">About</a>
+        <a class="main-nav__link" href="how-it-works.html">How It Works</a>
+        <a class="main-nav__link" href="shipping.html">Shipping</a>
+        <details class="nav-menu" data-nav-menu>
+          <summary class="main-nav__link nav-menu__trigger" aria-current="true">
+            Resources
+            <svg class="nav-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="nav-menu__panel">
+            <p class="nav-menu__label">Resources / 03</p>
+            <a class="nav-menu__link" href="design-guides.html" aria-current="page"><span>Design Guides</span><small>Stackups, prototypes and buyer checklists</small></a>
+            <a class="nav-menu__link" href="blog.html"><span>Blog</span><small>Notes on design, assembly and production</small></a>
+            <a class="nav-menu__link" href="faq.html"><span>FAQ</span><small>Files, MOQ, quality, shipping and visits</small></a>
+          </div>
+        </details>
+        <a class="main-nav__link" href="contact.html">Contact</a>
+        <span class="main-nav__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta" href="quote.html">
+          Get a Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <details class="mobile-nav">
+          <summary class="mobile-nav__toggle">
+            <span class="sr-only">Menu</span>
+            <span class="mobile-nav__icon" aria-hidden="true"></span>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Mobile primary">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="industries.html">Industries</a>
+            <a href="about.html">About</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="shipping.html">Shipping</a>
+            <details class="mobile-nav__group" data-mobile-resources open>
+              <summary aria-current="true">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="mobile-nav__sub">
+                <a href="design-guides.html" aria-current="page">Design Guides</a>
+                <a href="blog.html">Blog</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </details>
+            <a href="contact.html">Contact</a>
+            <a class="mobile-nav__cta" href="quote.html">
+              Get a Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="mobile-nav__meta">2510763805@qq.com<br>+86&nbsp;755&nbsp;2314&nbsp;6369</p>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="page-hero page-hero--guide" aria-labelledby="guides-title">
+      <div class="shell page-hero__grid">
+        <div data-reveal>
+          <p class="eyebrow">Design Guides / A practical field guide</p>
+          <h1 id="guides-title">Design <br><em>Guides</em></h1>
+          <p class="lede">A field guide to choosing a four-layer board and getting a prototype through the floor without paying for the same lesson twice.</p>
+          <p class="guide-hero__meta"><span>4-layer selection</span><span>Prototype checks</span><span>5 min read</span></p>
+        </div>
+        <div class="page-hero__media" data-reveal data-reveal-delay="1">
+          <figure class="plate plate--wide">
+            <div class="plate__frame plate__frame--contain">
+              <img src="assets/img/bare-pcb-stack.webp" width="801" height="565" alt="A fan of green bare PCBs with gold-plated pads on a white background" fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="plate__caption"><span>Archive</span> Bare-board stack / Shenzhen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-article" aria-labelledby="guide-title">
+      <div class="shell guide-article__layout">
+        <article class="guide-article__body">
+          <header class="guide-article__header" data-reveal>
+            <p class="eyebrow">Guide 01 / 4-layer selection and prototypes</p>
+            <h2 id="guide-title">How to choose a <em>4-layer</em> board—and get the prototype right.</h2>
+            <p class="lede">Four layers is a tool, not a default. Here is when it earns its keep, which stackup to start with, and what to review before the prototype is released.</p>
+            <p class="guide-article__meta"><span>Published <time datetime="2026-12-30">30 December 2026</time></span><span>5 sections</span><span>5 min read</span></p>
+          </header>
+
+          <section class="guide-section" id="guide-start" aria-labelledby="guide-start-title" data-reveal>
+            <p class="guide-section__num">01</p>
+            <h3 id="guide-start-title">Start with the job, not the layer count.</h3>
+            <p>Four layers is usually the cheapest way to get a reliable return path, controlled impedance and enough routing into a small outline. It is not automatic. If the board is slow, roomy and simple, a two-layer build can be the right answer. Count the nets, look at the highest frequency, the current, the connector density and the enclosure before you compare quotes. If any of those needs a solid ground plane, a defined impedance or a clean path for fast edges, four layers may be the lower-risk choice even when the first quote looks higher.</p>
+          </section>
+          <section class="guide-section" id="guide-stackup" aria-labelledby="guide-stackup-title" data-reveal>
+            <p class="guide-section__num">02</p>
+            <h3 id="guide-stackup-title">Choose a stackup that protects the return path.</h3>
+            <p>A common start for a 1.6 mm four-layer board is signal–ground–power–signal, with the outer signal layers close to their reference planes. The order matters more than the name: keep the return image next to the fast or sensitive signals, keep power and ground continuous, and choose copper weight for the current. If only the power layers need heavy copper, a selective heavy-copper hybrid can save cost. If the board needs controlled impedance, send the target and the reference layers; we check the stackup, drill and impedance before fabrication.</p>
+          <figure class="guide-stackup">
+            <div class="guide-stackup__head">
+              <p class="eyebrow">Typical start</p>
+              <p class="guide-stackup__title">Signal / ground / power / signal</p>
+            </div>
+            <div class="guide-stackup__layers">
+              <div class="guide-stackup__layer guide-stackup__layer--signal"><span>L1</span>Signal</div>
+              <div class="guide-stackup__layer guide-stackup__layer--ground"><span>L2</span>Ground</div>
+              <div class="guide-stackup__layer guide-stackup__layer--power"><span>L3</span>Power</div>
+              <div class="guide-stackup__layer guide-stackup__layer--signal"><span>L4</span>Signal</div>
+            </div>
+            <figcaption class="guide-stackup__caption">A common starting point, not a prescription. Final stackup is confirmed against the impedance, copper and thickness targets.</figcaption>
+          </figure>
+          </section>
+          <section class="guide-section" id="guide-prototype" aria-labelledby="guide-prototype-title" data-reveal>
+            <p class="guide-section__num">03</p>
+            <h3 id="guide-prototype-title">Design the prototype around one clear risk.</h3>
+            <p>A prototype is a test, not a production run. Decide what it has to prove: that the stackup meets the impedance target, that the fine-pitch parts assemble, that the thermal path works or that the firmware brings the board up. Add test points you can reach, keep the silkscreen readable and allow for the fixture or enclosure. If the build needs heavy copper, a special finish or a fine-pitch assembly, say so on the first order. The second sample should not be the first time the process is tried. If you are still choosing a finish, our separate note on <a href="blog-surface-finish.html">HASL, ENIG and OSP</a> goes deeper.</p>
+          </section>
+          <section class="guide-section" id="guide-dfm" aria-labelledby="guide-dfm-title" data-reveal>
+            <p class="guide-section__num">04</p>
+            <h3 id="guide-dfm-title">Catch the details that cause a re-spin.</h3>
+            <p>Prototype setbacks are rarely one dramatic error. They are footprints that do not match the BOM, a reversed pin 1, a missing keep-out, an unconnected ground pad, a solder-mask opening on a fine-pitch part or test points that cannot be reached. Run a DFM review before release; check the drill table, stackup, assembly layers and connector pinouts. We review the Gerber set against the BOM and placement file before quoting and put the risks at the top of the reply, so you can fix them before fabrication.</p>
+          </section>
+          <section class="guide-section" id="guide-send" aria-labelledby="guide-send-title" data-reveal>
+            <p class="guide-section__num">05</p>
+            <h3 id="guide-send-title">Send the files with one clear target.</h3>
+            <p>A useful first message includes the Gerber set or a drawing, quantity, layer count, board thickness, copper, finish, stackup and any controlled-impedance or test requirement. For turnkey assembly, add the BOM and centroid file; if you only have a PDF, send that. Tell us whether the goal is a fast prototype, a design-validation build or a production pilot. The quote should list the DFM points, the lead-time plan and the assumptions; if it does not, ask. You can send the same details through the <a href="quote.html">quote form</a>.</p>
+          </section>
+        </article>
+
+        <aside class="guide-aside" data-reveal>
+          <p class="eyebrow eyebrow--on-dark">In this guide</p>
+          <nav class="guide-toc" aria-label="Guide sections">
+            <a href="#guide-start"><span>01</span><strong>Start with the job</strong></a>
+            <a href="#guide-stackup"><span>02</span><strong>Protect the return path</strong></a>
+            <a href="#guide-prototype"><span>03</span><strong>Prototype one risk</strong></a>
+            <a href="#guide-dfm"><span>04</span><strong>Catch a re-spin</strong></a>
+            <a href="#guide-send"><span>05</span><strong>Send one clear target</strong></a>
+          </nav>
+          <p class="guide-aside__meta">Guide 01 / 5 sections / 5 min read</p>
+          <p class="guide-aside__more"><a class="text-link text-link--light" href="blog.html">Read the blog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
+        </aside>
+      </div>
+    </section>
+
+      <section class="closing" aria-labelledby="guide-cta-title">
+        <div class="closing__inner">
+          <div data-reveal>
+            <p class="eyebrow">Next step</p>
+            <h2 id="guide-cta-title">Have a 4-layer <br><em>board to review?</em></h2>
+          </div>
+          <div class="closing__aside" data-reveal data-reveal-delay="1">
+            <p>Send the Gerber set or a drawing with the quantity and target date. An engineer will check the stackup, assembly and test plan before quoting.</p>
+            <div class="closing__actions">
+              <a class="btn btn--gold" href="contact.html#inquiry">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <p class="closing__stamp">Free DFM review</p>
+          </div>
+        </div>
+      </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer__lead">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="index.html" aria-label="HUAXING PCBA — home">
+            <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+            <span class="brand__name">HUAXING</span>
+            <span class="brand__suffix" aria-hidden="true">PCBA</span>
+          </a>
+          <p class="footer__statement">Heavy-copper boards, turnkey assembly, and the paperwork to prove it.</p>
+        </div>
+
+        <div class="footer__col">
+          <h2>Explore</h2>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="products.html">Products &amp; capabilities</a>
+            <a href="industries.html">Industries</a>
+            <a href="design-guides.html">Design guides</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">Inside the factory</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="shipping.html">Shipping &amp; delivery</a>
+            <a href="faq.html">FAQ</a>
+            <a href="quote.html">Get a quote</a>
+            <a href="products.html#capabilities">Capability list</a>
+          </nav>
+        </div>
+
+        <div class="footer__col footer__contact">
+          <h2>Talk to the factory</h2>
+          <p><span>2510763805@qq.com</span><br><a href="tel:+8675523146369">+86&nbsp;755&nbsp;2314&nbsp;6369</a></p>
+          <p>Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China</p>
+          <p class="footer__cert">IATF 16949 · ISO 13485-qualified · UL 796 E354321 · ISO 9001:2015</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Huaxing PCBA Limited. PCB fabrication, SMT, DIP and box build from Shenzhen, China.</p>
+        <a class="footer__top-link" href="#site-header">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

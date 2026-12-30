@@ -101,8 +101,49 @@
     });
   }
 
+
+  /* ---------- Resources dropdown ---------- */
+  var navMenus = Array.prototype.slice.call(doc.querySelectorAll("[data-nav-menu]"));
+
+  if (navMenus.length) {
+    navMenus.forEach(function (menu) {
+      var summary = menu.querySelector("summary");
+
+      menu.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.open) {
+          menu.open = false;
+          if (summary) summary.focus();
+        }
+      });
+
+      menu.addEventListener("focusout", function () {
+        window.requestAnimationFrame(function () {
+          if (menu.open && !menu.contains(doc.activeElement)) {
+            menu.open = false;
+          }
+        });
+      });
+    });
+
+    doc.addEventListener("click", function (event) {
+      navMenus.forEach(function (menu) {
+        if (menu.open && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth <= 1100) {
+        navMenus.forEach(function (menu) {
+          menu.open = false;
+        });
+      }
+    });
+  }
+
   /* ---------- Main navigation: hover / focus indicator ---------- */
-  var navActiveLink = mainNav ? mainNav.querySelector('.main-nav__link[aria-current="page"]') : null;
+  var navActiveLink = mainNav ? mainNav.querySelector(".main-nav__link[aria-current]") : null;
 
   function moveIndicator(link) {
     if (!mainNav || !mainIndicator || !link) return;

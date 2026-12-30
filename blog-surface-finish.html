@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HASL, ENIG or OSP? How to Choose a PCB Surface Finish | HUAXING PCBA</title>
+  <meta name="description" content="HASL, ENIG, OSP, immersion silver or gold: choose a PCB surface finish for the assembly, shelf life and field use. Practical notes from HUAXING PCBA.">
+  <meta name="theme-color" content="#0A6F4B">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/bare-pcb-gold.webp">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"HASL, ENIG or OSP? How to Choose a PCB Surface Finish","description":"HASL, ENIG, OSP, immersion silver or gold: choose a PCB surface finish for the assembly, shelf life and field use. Practical notes from HUAXING PCBA.","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"en","keywords":"PCB surface finish, ENIG, HASL, OSP, immersion silver, bare board","author":{"@type":"Organization","name":"HUAXING PCBA"},"publisher":{"@type":"Organization","name":"HUAXING PCBA","logo":{"@type":"ImageObject","url":"https://sophiainterlinked.github.io/pcbSO/assets/img/hx-mark.svg"}},"image":"https://sophiainterlinked.github.io/pcbSO/assets/img/bare-pcb-gold.webp","url":"https://sophiainterlinked.github.io/pcbSO/blog-surface-finish.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://sophiainterlinked.github.io/pcbSO/blog-surface-finish.html"}}</script>
+</head>
+<body class="page-blog-post">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="HUAXING PCBA — home">
+        <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+        <span class="brand__name">HUAXING</span>
+        <span class="brand__suffix" aria-hidden="true">PCBA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="main-nav__link" href="index.html">Home</a>
+        <a class="main-nav__link" href="products.html">Products</a>
+        <a class="main-nav__link" href="industries.html">Industries</a>
+        <a class="main-nav__link" href="about.html">About</a>
+        <a class="main-nav__link" href="how-it-works.html">How It Works</a>
+        <a class="main-nav__link" href="shipping.html">Shipping</a>
+        <details class="nav-menu" data-nav-menu>
+          <summary class="main-nav__link nav-menu__trigger" aria-current="true">
+            Resources
+            <svg class="nav-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="nav-menu__panel">
+            <p class="nav-menu__label">Resources / 03</p>
+            <a class="nav-menu__link" href="design-guides.html"><span>Design Guides</span><small>Stackups, prototypes and buyer checklists</small></a>
+            <a class="nav-menu__link" href="blog.html" aria-current="page"><span>Blog</span><small>Notes on design, assembly and production</small></a>
+            <a class="nav-menu__link" href="faq.html"><span>FAQ</span><small>Files, MOQ, quality, shipping and visits</small></a>
+          </div>
+        </details>
+        <a class="main-nav__link" href="contact.html">Contact</a>
+        <span class="main-nav__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta" href="quote.html">
+          Get a Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <details class="mobile-nav">
+          <summary class="mobile-nav__toggle">
+            <span class="sr-only">Menu</span>
+            <span class="mobile-nav__icon" aria-hidden="true"></span>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Mobile primary">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="industries.html">Industries</a>
+            <a href="about.html">About</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="shipping.html">Shipping</a>
+            <details class="mobile-nav__group" data-mobile-resources open>
+              <summary aria-current="true">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="mobile-nav__sub">
+                <a href="design-guides.html">Design Guides</a>
+                <a href="blog.html" aria-current="page">Blog</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </details>
+            <a href="contact.html">Contact</a>
+            <a class="mobile-nav__cta" href="quote.html">
+              Get a Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="mobile-nav__meta">2510763805@qq.com<br>+86&nbsp;755&nbsp;2314&nbsp;6369</p>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <article class="blog-post">
+      <section class="page-hero page-hero--post" aria-labelledby="post-title">
+        <div class="shell page-hero__grid">
+          <div data-reveal>
+            <p class="eyebrow">Blog / Surface finish</p>
+            <h1 id="post-title">HASL, ENIG or <em>OSP?</em> <br>How to Choose a PCB Surface Finish</h1>
+            <p class="lede">The finish decides solderability, shelf life and the look of the joint. Pick it for the assembly and the field—not by habit.</p>
+            <p class="post-meta"><span><time datetime="2026-12-18">18 Dec 2026</time></span><span>Surface finish</span><span>4 min read</span></p>
+          </div>
+          <div class="page-hero__media" data-reveal data-reveal-delay="1">
+            <figure class="plate plate--wide">
+              <div class="plate__frame plate__frame--contain">
+                <img src="assets/img/bare-pcb-gold.webp" width="801" height="565" alt="Large bare PCB with gold-plated pads and green solder mask" fetchpriority="high" decoding="async">
+              </div>
+              <figcaption class="plate__caption"><span>Archive</span> ENIG gold / bare board</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="blog-article">
+        <div class="shell blog-article__inner">
+          <section class="blog-article__section" data-reveal>
+            <h2>Start with how it will be soldered.</h2>
+            <p>A surface finish is not a cosmetic choice. It creates the solderable layer and protects the copper until assembly. If the board goes through fine-pitch reflow, flatness matters; if it is hand-soldered or wave-soldered, the finish has to accept the process and the operator's touch. Start with the assembly flow before comparing finish names.</p>
+          </section>
+          <section class="blog-article__section" data-reveal>
+            <h2>Flatness, shelf life and rework.</h2>
+            <p>ENIG gives a flat, gold-coloured pad and a longer shelf life; it is often the default for fine-pitch and BGA work, but thickness and bath control are part of the specification. HASL is robust for through-hole and wave soldering and is cost-effective, but its uneven surface is less kind to fine-pitch parts. OSP is inexpensive and gives a solderable copper surface; it is sensitive to handling and shelf life. Immersion silver and tin, hard gold and soft gold each serve specific needs.</p>
+          </section>
+          <section class="blog-article__section" data-reveal>
+            <h2>Where the finish meets the field.</h2>
+            <p>Then look at the field. A contact pad, a test point or an edge connector may need hard gold for wear; a board stored for months before assembly may need a longer shelf life; a high-volume consumer product may prioritise cost. If the pad is intended for a bonded connection, specify that before quoting—not after the boards arrive.</p>
+          </section>
+          <section class="blog-article__section" data-reveal>
+            <h2>Choose for the build, not by habit.</h2>
+            <p>For most prototypes, ENIG is the safe default when the pads are fine or the prototype will wait. If the design is a simple through-hole board, HASL can be the better value. Explain your assembly, handling and shelf-life assumptions in the quote; we will flag any finish that does not fit. We quote ENIG, HASL, OSP, immersion silver, immersion tin, hard gold and soft gold. When in doubt, ask for a recommendation rather than choosing by habit.</p>
+          </section>
+
+          <nav class="blog-related" aria-label="Related reading">
+            <p class="eyebrow">Related reading</p>
+            <div class="blog-related__links">
+              <a href="design-guides.html"><span>Design Guides</span><strong>4-layer selection and prototypes</strong></a>
+              <a href="blog-quote-files.html"><span>Blog</span><strong>PCB quote files: what to send and skip</strong></a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </article>
+
+      <section class="closing" aria-labelledby="post-cta-title">
+        <div class="closing__inner">
+          <div data-reveal>
+            <p class="eyebrow">Next step</p>
+            <h2 id="post-cta-title">Have a finish <br><em>in mind?</em></h2>
+          </div>
+          <div class="closing__aside" data-reveal data-reveal-delay="1">
+            <p>Send the Gerber set or drawing and tell us how it will be soldered, stored and used. We will review the stackup and finish together.</p>
+            <div class="closing__actions">
+              <a class="btn btn--gold" href="contact.html#inquiry">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <p class="closing__stamp">Free DFM review</p>
+          </div>
+        </div>
+      </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer__lead">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="index.html" aria-label="HUAXING PCBA — home">
+            <img class="brand__mark" src="assets/img/hx-mark.svg" alt="" width="56" height="56">
+            <span class="brand__name">HUAXING</span>
+            <span class="brand__suffix" aria-hidden="true">PCBA</span>
+          </a>
+          <p class="footer__statement">Heavy-copper boards, turnkey assembly, and the paperwork to prove it.</p>
+        </div>
+
+        <div class="footer__col">
+          <h2>Explore</h2>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="products.html">Products &amp; capabilities</a>
+            <a href="industries.html">Industries</a>
+            <a href="design-guides.html">Design guides</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">Inside the factory</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="shipping.html">Shipping &amp; delivery</a>
+            <a href="faq.html">FAQ</a>
+            <a href="quote.html">Get a quote</a>
+            <a href="products.html#capabilities">Capability list</a>
+          </nav>
+        </div>
+
+        <div class="footer__col footer__contact">
+          <h2>Talk to the factory</h2>
+          <p><span>2510763805@qq.com</span><br><a href="tel:+8675523146369">+86&nbsp;755&nbsp;2314&nbsp;6369</a></p>
+          <p>Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China</p>
+          <p class="footer__cert">IATF 16949 · ISO 13485-qualified · UL 796 E354321 · ISO 9001:2015</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Huaxing PCBA Limited. PCB fabrication, SMT, DIP and box build from Shenzhen, China.</p>
+        <a class="footer__top-link" href="#site-header">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
