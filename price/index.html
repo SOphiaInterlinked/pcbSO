@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCB Price Estimator | HUAXING PCBA</title>
+  <meta name="description" content="Choose layer count, thickness, size, quantity and surface finish for an immediate reference PCB price in USD and an approximate lead time.">
+  <meta name="theme-color" content="#0A6F4B">
+  <script>
+    (function () {
+      if (/\/price$/.test(window.location.pathname)) {
+        window.location.replace(window.location.pathname + "/" + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+
+</head>
+<body class="page-price">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../index.html" aria-label="HUAXING PCBA — home">
+        <img class="brand__mark" src="../assets/img/hx-mark.svg" alt="" width="56" height="56">
+        <span class="brand__name">HUAXING</span>
+        <span class="brand__suffix" aria-hidden="true">PCBA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a class="main-nav__link" href="../index.html">Home</a>
+        <a class="main-nav__link" href="../products.html">Products</a>
+        <a class="main-nav__link" href="../industries.html">Industries</a>
+        <a class="main-nav__link" href="../about.html">About</a>
+        <a class="main-nav__link" href="../how-it-works.html">How It Works</a>
+        <a class="main-nav__link" href="../shipping.html">Shipping</a>
+        <a class="main-nav__link" href="../price/" aria-current="page">Price</a>
+        <details class="nav-menu" data-nav-menu>
+          <summary class="main-nav__link nav-menu__trigger">
+            Resources
+            <svg class="nav-menu__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="nav-menu__panel">
+            <p class="nav-menu__label">Resources / 03</p>
+            <a class="nav-menu__link" href="../design-guides.html"><span>Design Guides</span><small>Stackups, prototypes and buyer checklists</small></a>
+            <a class="nav-menu__link" href="../blog.html"><span>Blog</span><small>Notes on design, assembly and production</small></a>
+            <a class="nav-menu__link" href="../faq.html"><span>FAQ</span><small>Files, MOQ, quality, shipping and visits</small></a>
+          </div>
+        </details>
+        <a class="main-nav__link" href="../contact.html">Contact</a>
+        <span class="main-nav__indicator" aria-hidden="true"></span>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="header-cta" href="../quote.html">
+          Get a Quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <details class="mobile-nav">
+          <summary class="mobile-nav__toggle">
+            <span class="sr-only">Menu</span>
+            <span class="mobile-nav__icon" aria-hidden="true"></span>
+          </summary>
+          <nav class="mobile-nav__panel" aria-label="Mobile primary">
+            <a href="../index.html">Home</a>
+            <a href="../products.html">Products</a>
+            <a href="../industries.html">Industries</a>
+            <a href="../about.html">About</a>
+            <a href="../how-it-works.html">How It Works</a>
+            <a href="../shipping.html">Shipping</a>
+            <a href="../price/" aria-current="page">Price</a>
+            <details class="mobile-nav__group" data-mobile-resources>
+              <summary>Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+              <div class="mobile-nav__sub">
+                <a href="../design-guides.html">Design Guides</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../faq.html">FAQ</a>
+              </div>
+            </details>
+            <a href="../contact.html">Contact</a>
+            <a class="mobile-nav__cta" href="../quote.html">
+              Get a Quote
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="mobile-nav__meta">2510763805@qq.com<br>+86&nbsp;755&nbsp;2314&nbsp;6369</p>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <section class="price-hero" aria-labelledby="price-title">
+      <div class="shell price-hero__grid">
+        <div>
+          <p class="eyebrow">Instant reference / Bare board</p>
+          <h1 id="price-title">PCB Price <br><em>Estimator</em></h1>
+          <p class="lede">Choose the board you need. See a reference price in USD and a rough lead time immediately, before you send any files.</p>
+          <p class="price-hero__meta"><span>FR-4</span><span>1 oz copper</span><span>Standard electrical test</span></p>
+        </div>
+        <div class="price-hero__mark" aria-hidden="true">$<small>USD</small></div>
+      </div>
+    </section>
+
+    <section class="price-builder" aria-labelledby="price-board-title">
+      <div class="shell">
+        <div class="price-board">
+          <form class="price-form" id="price-form" action="../contact.html" method="get" aria-labelledby="price-board-title">
+            <input type="hidden" name="from" value="price">
+            <input type="hidden" name="reference_price" id="price-value" value="">
+            <input type="hidden" name="lead_time_days" id="lead-value" value="">
+            <div class="price-form__head">
+              <p class="eyebrow">Configure the board</p>
+              <h2 id="price-board-title">Build the reference.</h2>
+              <p>Change any field and the reference updates. The button opens the Contact form with these selections already in the message.</p>
+            </div>
+            <div class="price-form__grid">
+              <div class="field">
+                <label for="price-layers">Layers</label>
+                <select id="price-layers" name="layers">
+                  <option value="1">1 layer</option>
+                  <option value="2">2 layers</option>
+                  <option value="4" selected>4 layers</option>
+                  <option value="6">6 layers</option>
+                  <option value="8">8 layers</option>
+                  <option value="10">10 layers</option>
+                  <option value="12">12 layers</option>
+                  <option value="16">16 layers</option>
+                  <option value="20">20 layers</option>
+                  <option value="24">24 layers</option>
+                  <option value="32">32 layers</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="price-thickness">Board thickness</label>
+                <select id="price-thickness" name="thickness">
+                  <option value="0.8">0.8 mm</option>
+                  <option value="1.0">1.0 mm</option>
+                  <option value="1.2">1.2 mm</option>
+                  <option value="1.6" selected>1.6 mm</option>
+                  <option value="2.0">2.0 mm</option>
+                  <option value="2.4">2.4 mm</option>
+                  <option value="3.0">3.0 mm</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="price-length">Length <span>mm</span></label>
+                <input id="price-length" name="length" type="number" inputmode="decimal" min="10" max="600" step="0.1" value="100" required aria-describedby="price-error">
+              </div>
+              <div class="field">
+                <label for="price-width">Width <span>mm</span></label>
+                <input id="price-width" name="width" type="number" inputmode="decimal" min="10" max="600" step="0.1" value="100" required aria-describedby="price-error">
+              </div>
+              <div class="field">
+                <label for="price-qty">Quantity</label>
+                <select id="price-qty" name="qty">
+                  <option value="5">5 pcs</option>
+                  <option value="10">10 pcs</option>
+                  <option value="25">25 pcs</option>
+                  <option value="50">50 pcs</option>
+                  <option value="100" selected>100 pcs</option>
+                  <option value="250">250 pcs</option>
+                  <option value="500">500 pcs</option>
+                  <option value="1000">1,000 pcs</option>
+                  <option value="2500">2,500 pcs</option>
+                  <option value="5000">5,000 pcs</option>
+                  <option value="10000">10,000 pcs</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="price-finish">Surface finish</label>
+                <select id="price-finish" name="finish">
+                  <option value="HASL">HASL</option>
+                  <option value="ENIG" selected>ENIG</option>
+                  <option value="OSP">OSP</option>
+                  <option value="Immersion silver">Immersion silver</option>
+                </select>
+              </div>
+            </div>
+            <p class="price-form__error" id="price-error" role="status" aria-live="polite"></p>
+            <div class="price-form__actions">
+              <button class="btn btn--gold" type="submit">
+                Send these specs to inquiry
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <p class="price-form__hint">Reference model for this quick check. Use the quote form if you need assembly, impedance control, special materials or a joint design review.</p>
+            <p class="sr-only" id="price-announce" aria-live="polite" aria-atomic="true"></p>
+          </form>
+
+          <aside class="price-result" aria-labelledby="price-result-title">
+            <div>
+              <p class="eyebrow">Reference / USD</p>
+              <h2 id="price-result-title">Reference total</h2>
+              <p class="price-result__value" id="price-total">&mdash;</p>
+              <p class="price-result__unit" id="price-unit">Enter a board size to calculate.</p>
+              <dl class="price-result__facts">
+                <div><dt>Rough lead time</dt><dd id="price-lead">&mdash;</dd></div>
+                <div><dt>For</dt><dd id="price-scope">&mdash;</dd></div>
+              </dl>
+            </div>
+            <div>
+              <p class="price-result__note">Reference price only &mdash; final price is subject to quotation.</p>
+              <p class="price-result__fine">Lead time is confirmed after DFM. Prices are for bare-board fabrication and exclude freight, duties and taxes.</p>
+            </div>
+          </aside>
+        </div>
+        <noscript><p class="price-noscript">The reference calculator needs JavaScript. You can still send the specs through the <a href="../quote.html">quote form</a> or <a href="../contact.html">contact form</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="price-basis" aria-labelledby="price-basis-title">
+      <div class="shell">
+        <div class="price-basis__head" data-reveal>
+          <p class="eyebrow">Behind the number</p>
+          <h2 id="price-basis-title">Useful for a first read. Not a substitute for DFM.</h2>
+          <p class="lede">Reference totals use board area, layer count, thickness, quantity, finish and volume. They assume standard FR-4, 1 oz copper, a bare board and standard electrical test.</p>
+        </div>
+        <div class="price-basis__grid">
+          <article data-reveal>
+            <p class="price-basis__num">01</p>
+            <h3>What the model includes</h3>
+            <p>Bare-board fabrication, standard FR-4 and 1 oz copper assumptions, a setup allowance and a volume factor. The reference is built to move in the same direction as a real quote.</p>
+          </article>
+          <article data-reveal data-reveal-delay="1">
+            <p class="price-basis__num">02</p>
+            <h3>What is quoted separately</h3>
+            <p>Assembly and components, stencils, heavy copper, special laminates, controlled impedance, hard gold, custom testing, coating, freight, duties and taxes. These are checked by an engineer before the firm quote.</p>
+          </article>
+          <article data-reveal data-reveal-delay="2">
+            <p class="price-basis__num">03</p>
+            <h3>How to firm it up</h3>
+            <p>Send the Gerber set and requirements through the quote form. An engineer returns DFM points, the final price, a lead-time plan and an inspection plan, usually within one business day.</p>
+            <a class="text-link" href="../quote.html">Get a firm quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer__lead">
+        <div class="footer__brand-col">
+          <a class="footer__brand" href="../index.html" aria-label="HUAXING PCBA — home">
+            <img class="brand__mark" src="../assets/img/hx-mark.svg" alt="" width="56" height="56">
+            <span class="brand__name">HUAXING</span>
+            <span class="brand__suffix" aria-hidden="true">PCBA</span>
+          </a>
+          <p class="footer__statement">Heavy-copper boards, turnkey assembly, and the paperwork to prove it.</p>
+        </div>
+
+        <div class="footer__col">
+          <h2>Explore</h2>
+          <nav class="footer__links" aria-label="Footer navigation">
+            <a href="../products.html">Products &amp; capabilities</a>
+            <a href="../industries.html">Industries</a>
+            <a href="../design-guides.html">Design guides</a>
+            <a href="../blog.html">Blog</a>
+            <a href="../about.html">Inside the factory</a>
+            <a href="../how-it-works.html">How it works</a>
+            <a href="../shipping.html">Shipping &amp; delivery</a>
+            <a href="../faq.html">FAQ</a>
+            <a href="../price/">Price estimator</a>
+            <a href="../quote.html">Get a quote</a>
+            <a href="../products.html#capabilities">Capability list</a>
+          </nav>
+        </div>
+
+        <div class="footer__col footer__contact">
+          <h2>Talk to the factory</h2>
+          <p><span>2510763805@qq.com</span><br><a href="tel:+8675523146369">+86&nbsp;755&nbsp;2314&nbsp;6369</a></p>
+          <p>Nanchang First Industrial Park, Bao'an District, Shenzhen 518000, Guangdong, China</p>
+          <p class="footer__cert">IATF 16949 · ISO 13485-qualified · UL 796 E354321 · ISO 9001:2015</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Huaxing PCBA Limited. PCB fabrication, SMT, DIP and box build from Shenzhen, China.</p>
+        <nav class="footer__legal" aria-label="Legal">
+          <a href="../privacy-policy.html">Privacy Policy</a>
+          <a href="../terms-of-service.html">Terms of Service</a>
+        </nav>
+        <a class="footer__top-link" href="#site-header">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+</body>
+</html>

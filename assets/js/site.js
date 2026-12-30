@@ -275,6 +275,157 @@
     });
   }
 
+  /* ---------- PCB price estimator ---------- */
+  var priceForm = doc.getElementById("price-form");
+
+  if (priceForm) {
+    var priceMoney = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+    var priceUnitMoney = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    var priceVolume = {
+      5: 1.6,
+      10: 1.45,
+      25: 1.3,
+      50: 1.15,
+      100: 1,
+      250: 0.9,
+      500: 0.82,
+      1000: 0.74,
+      2500: 0.66,
+      5000: 0.6,
+      10000: 0.56
+    };
+    var priceFinishFactor = {
+      HASL: 1,
+      ENIG: 1.18,
+      OSP: 0.95,
+      "Immersion silver": 1.12
+    };
+    var priceThicknessFactor = {
+      0.8: 0.95,
+      1.0: 1.0,
+      1.2: 1.03,
+      1.6: 1.1,
+      2.0: 1.2,
+      2.4: 1.35,
+      3.0: 1.5
+    };
+    var priceLayersAllowed = [1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32];
+    var priceTotalOutput = doc.getElementById("price-total");
+    var priceUnitOutput = doc.getElementById("price-unit");
+    var priceLeadOutput = doc.getElementById("price-lead");
+    var priceScopeOutput = doc.getElementById("price-scope");
+    var priceAnnounce = doc.getElementById("price-announce");
+    var priceError = doc.getElementById("price-error");
+    var priceValue = doc.getElementById("price-value");
+    var leadValue = doc.getElementById("lead-value");
+    var priceSubmit = priceForm.querySelector('button[type="submit"]');
+
+    function updatePrice() {
+      var layers = Number(doc.getElementById("price-layers").value);
+      var thickness = Number(doc.getElementById("price-thickness").value);
+      var length = Number(doc.getElementById("price-length").value);
+      var width = Number(doc.getElementById("price-width").value);
+      var qty = Number(doc.getElementById("price-qty").value);
+      var finish = doc.getElementById("price-finish").value;
+
+      var valid =
+        priceLayersAllowed.indexOf(layers) !== -1 &&
+        priceThicknessFactor[thickness] !== undefined &&
+        priceFinishFactor[finish] !== undefined &&
+        priceVolume[qty] !== undefined &&
+        Number.isFinite(length) &&
+        Number.isFinite(width) &&
+        length >= 10 &&
+        length <= 600 &&
+        width >= 10 &&
+        width <= 600;
+
+      if (!valid) {
+        if (priceTotalOutput) priceTotalOutput.textContent = "\u2014";
+        if (priceUnitOutput) priceUnitOutput.textContent = "Enter a board size to calculate.";
+        if (priceLeadOutput) priceLeadOutput.textContent = "\u2014";
+        if (priceScopeOutput) priceScopeOutput.textContent = "\u2014";
+        if (priceError) priceError.textContent = "Enter a length and width between 10 and 600 mm.";
+        if (priceAnnounce) priceAnnounce.textContent = "Enter a valid board size.";
+        if (priceValue) priceValue.value = "";
+        if (leadValue) leadValue.value = "";
+        if (priceSubmit) priceSubmit.disabled = true;
+        return;
+      }
+
+      var areaCm2 = (length * width) / 100;
+      var layerFactor = Math.pow(layers, 1.35);
+      var perBoard = areaCm2 * 0.002 * layerFactor;
+      var setup = 28 + 18 * layers;
+      var total =
+        setup +
+        perBoard * qty * priceVolume[qty] * priceFinishFactor[finish] * priceThicknessFactor[thickness];
+      var referenceTotal = Math.round(total);
+      var perBoardReference = referenceTotal / qty;
+
+      var days = 5;
+      if (layers >= 4) days += 1;
+      if (layers >= 8) days += 1;
+      if (layers >= 16) days += 1;
+      if (layers >= 24) days += 2;
+      if (thickness >= 2.0) days += 1;
+      if (qty >= 250) days += 1;
+      if (qty >= 1000) days += 1;
+      if (qty >= 5000) days += 1;
+      if (qty >= 10000) days += 1;
+
+      if (priceError) priceError.textContent = "";
+      if (priceTotalOutput) priceTotalOutput.textContent = priceMoney.format(referenceTotal);
+      if (priceUnitOutput) {
+        priceUnitOutput.textContent = "Approx. " + priceUnitMoney.format(perBoardReference) + " / board";
+      }
+      if (priceLeadOutput) priceLeadOutput.textContent = "Approx. " + days + " working days";
+      if (priceScopeOutput) priceScopeOutput.textContent = qty.toLocaleString("en-US") + " boards";
+      if (priceAnnounce) {
+        priceAnnounce.textContent =
+          "Reference total " +
+          priceMoney.format(referenceTotal) +
+          ", approximately " +
+          priceUnitMoney.format(perBoardReference) +
+          " per board, roughly " +
+          days +
+          " working days.";
+      }
+      if (priceValue) priceValue.value = String(referenceTotal);
+      if (leadValue) leadValue.value = String(days);
+      if (priceSubmit) priceSubmit.disabled = false;
+    }
+
+    priceForm.addEventListener("input", updatePrice);
+    priceForm.addEventListener("change", updatePrice);
+    priceForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      updatePrice();
+      if (priceSubmit && priceSubmit.disabled) return;
+
+      var params = new URLSearchParams();
+      var data = new FormData(priceForm);
+      data.forEach(function (value, key) {
+        params.set(key, String(value));
+      });
+      params.set("from", "price");
+
+      window.location.href =
+        (priceForm.getAttribute("action") || "../contact.html") + "?" + params.toString() + "#inquiry";
+    });
+
+    updatePrice();
+  }
+
   /* ---------- Inquiry form ---------- */
   var form = doc.getElementById("inquiry-form");
 
@@ -410,6 +561,89 @@
         }
       });
     });
+
+    /* Price estimator handoff: copy the chosen specs into the message. */
+    var priceParams = null;
+    try {
+      priceParams = new URLSearchParams(window.location.search);
+    } catch (error) {
+      priceParams = null;
+    }
+
+    if (priceParams && priceParams.get("from") === "price") {
+      var pricePrefillNote = doc.getElementById("price-prefill-note");
+      var priceMessageField = doc.getElementById("message");
+      var priceLayers = priceParams.get("layers") || "";
+      var priceThickness = priceParams.get("thickness") || "";
+      var priceLength = priceParams.get("length") || "";
+      var priceWidth = priceParams.get("width") || "";
+      var priceQty = priceParams.get("qty") || "";
+      var priceFinish = priceParams.get("finish") || "";
+      var priceReference = Number(priceParams.get("reference_price"));
+      var priceLeadDays = Number(priceParams.get("lead_time_days"));
+      var priceLayersAllowed = ["1", "2", "4", "6", "8", "10", "12", "16", "20", "24", "32"];
+      var priceThicknessAllowed = ["0.8", "1.0", "1.2", "1.6", "2.0", "2.4", "3.0"];
+      var priceQtyAllowed = ["5", "10", "25", "50", "100", "250", "500", "1000", "2500", "5000", "10000"];
+      var priceFinishAllowed = ["HASL", "ENIG", "OSP", "Immersion silver"];
+      var priceLengthNumber = Number(priceLength);
+      var priceWidthNumber = Number(priceWidth);
+      var priceHandoffValid =
+        priceLayersAllowed.indexOf(priceLayers) !== -1 &&
+        priceThicknessAllowed.indexOf(priceThickness) !== -1 &&
+        priceQtyAllowed.indexOf(priceQty) !== -1 &&
+        priceFinishAllowed.indexOf(priceFinish) !== -1 &&
+        Number.isFinite(priceLengthNumber) &&
+        Number.isFinite(priceWidthNumber) &&
+        priceLengthNumber >= 10 &&
+        priceLengthNumber <= 600 &&
+        priceWidthNumber >= 10 &&
+        priceWidthNumber <= 600 &&
+        Number.isFinite(priceReference) &&
+        priceReference > 0 &&
+        Number.isFinite(priceLeadDays) &&
+        priceLeadDays > 0;
+
+      if (priceHandoffValid && priceMessageField && priceMessageField.value.trim() === "") {
+        var priceQtyNumber = Number(priceQty);
+        var priceTotalText = priceReference.toLocaleString("en-US", { maximumFractionDigits: 0 });
+        var pricePerBoardText = (priceReference / priceQtyNumber).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        priceMessageField.value = [
+          "Price estimator reference request.",
+          "Layers: " + priceLayers,
+          "Board thickness: " + priceThickness + " mm",
+          "Board size: " + priceLengthNumber + " x " + priceWidthNumber + " mm",
+          "Quantity: " + priceQtyNumber.toLocaleString("en-US") + " boards",
+          "Surface finish: " + priceFinish,
+          "Reference total: $" + priceTotalText + " USD (approx. $" + pricePerBoardText + " / board)",
+          "Reference lead time: approx. " + priceLeadDays + " working days",
+          "",
+          "Reference price only \u2014 final price is subject to quotation. Please confirm the final price, lead time, stackup and test requirements.",
+          "Bare board only; assembly and freight are not included."
+        ].join("\n");
+
+        if (pricePrefillNote) {
+          pricePrefillNote.textContent = "";
+          var pricePrefillLabel = doc.createElement("strong");
+          pricePrefillLabel.textContent = "Price estimator";
+          pricePrefillNote.appendChild(pricePrefillLabel);
+          pricePrefillNote.appendChild(
+            doc.createTextNode(
+              " The selections were added to the message below. Review and edit them before sending."
+            )
+          );
+          pricePrefillNote.hidden = false;
+        }
+
+        form.setAttribute("data-subject", "Price estimator inquiry");
+        var subjectInput = form.querySelector('input[name="_subject"]');
+        if (subjectInput) {
+          subjectInput.value = "Price estimator inquiry from HUAXING PCBA website";
+        }
+      }
+    }
 
     summaryList.addEventListener("click", function (event) {
       var link = event.target.closest("a[data-field-id]");
@@ -549,6 +783,8 @@
             }
             setStatus("Thank you — your inquiry has been received.", false);
             form.reset();
+            form.removeAttribute("data-subject");
+            if (pricePrefillNote) pricePrefillNote.hidden = true;
             form.dataset.attempted = "false";
             fields.forEach(function (field) {
               setFieldError(field, "");
